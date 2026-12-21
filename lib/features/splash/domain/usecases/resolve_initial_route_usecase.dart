@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
 import '../../../../core/error/failures.dart';
-import '../../../../core/routes/app_launch_destination.dart';
+import '../entities/app_launch_destination.dart';
 import '../../../../core/usecases/usecase.dart';
 import '../repositories/splash_repository.dart';
 

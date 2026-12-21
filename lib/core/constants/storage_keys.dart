@@ -1,0 +1,9 @@
+class StorageKeys {
+  const StorageKeys._();
+
+  static const String hasCompletedOnboarding = 'has_completed_onboarding';
+  static const String authSessionToken = 'auth_session_token_key';
+  static const String authUserJson = 'auth_session_user_json_key';
+  static const String authRememberMe = 'auth_remember_me_key';
+  static const String userThemeMode = 'user_theme_mode';
+}

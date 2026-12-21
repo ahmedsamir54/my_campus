@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../constants/app_colors.dart';
+import '../constants/app_typography.dart';
 
 class AppTheme {
   static ThemeData get lightTheme {
@@ -36,7 +36,10 @@ class AppTheme {
           fontWeight: FontWeight.w700,
         ),
       ),
-      textTheme: GoogleFonts.interTextTheme(ThemeData.light().textTheme),
+      fontFamily: AppTypography.fontFamily,
+      textTheme: ThemeData.light().textTheme.apply(
+            fontFamily: AppTypography.fontFamily,
+          ),
       dividerColor: AppColors.divider,
     );
   }
@@ -74,7 +77,10 @@ class AppTheme {
           fontWeight: FontWeight.w700,
         ),
       ),
-      textTheme: GoogleFonts.interTextTheme(ThemeData.dark().textTheme),
+      fontFamily: AppTypography.fontFamily,
+      textTheme: ThemeData.dark().textTheme.apply(
+            fontFamily: AppTypography.fontFamily,
+          ),
       dividerColor: AppColors.borderDark,
     );
   }

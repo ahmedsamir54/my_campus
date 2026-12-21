@@ -44,7 +44,9 @@ import 'features/auth/data/datasources/auth_remote_data_source.dart';
 import 'features/auth/data/repositories/auth_repository_impl.dart';
 import 'features/auth/domain/repositories/auth_repository.dart';
 import 'features/auth/domain/usecases/biometric_login_usecase.dart';
+import 'features/auth/domain/usecases/get_current_user_usecase.dart';
 import 'features/auth/domain/usecases/login_with_credentials_usecase.dart';
+import 'features/auth/domain/usecases/logout_usecase.dart';
 import 'features/auth/presentation/cubit/auth_cubit.dart';
 
 // Onboarding feature
@@ -177,6 +179,7 @@ Future<void> initDependencies() async {
       getStudentProfileUseCase: sl(),
       toggleBiometricsUseCase: sl(),
       toggleNotificationsUseCase: sl(),
+      logoutUseCase: sl(),
     ),
   );
 
@@ -199,11 +202,18 @@ Future<void> initDependencies() async {
   sl.registerLazySingleton(
     () => BiometricLoginUseCase(repository: sl()),
   );
+  sl.registerLazySingleton(
+    () => GetCurrentUserUseCase(repository: sl()),
+  );
+  sl.registerLazySingleton(
+    () => LogoutUseCase(repository: sl()),
+  );
   sl.registerFactory(
     () => AuthCubit(
       loginWithCredentialsUseCase: sl(),
       biometricLoginUseCase: sl(),
-      authRepository: sl(),
+      getCurrentUserUseCase: sl(),
+      logoutUseCase: sl(),
     ),
   );
 

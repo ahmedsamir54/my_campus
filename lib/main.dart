@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'app.dart';
-import 'core/routes/app_launch_destination.dart';
+import 'features/splash/domain/entities/app_launch_destination.dart';
 import 'core/routes/app_routes.dart';
 import 'core/usecases/usecase.dart';
 import 'features/splash/domain/usecases/resolve_initial_route_usecase.dart';
@@ -12,6 +13,9 @@ void main() async {
 
   // Preserve native splash immediately during startup
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
+
+  // Enforce offline-first typography (prevent runtime HTTP font fetching)
+  GoogleFonts.config.allowRuntimeFetching = false;
 
   // Initialize Service Locator dependencies
   await initDependencies();

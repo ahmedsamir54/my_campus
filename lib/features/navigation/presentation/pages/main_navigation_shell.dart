@@ -1,17 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:my_campus/core/constants/app_colors.dart';
 import 'package:my_campus/core/constants/app_typography.dart';
+import 'package:my_campus/core/routes/app_routes.dart';
 import 'package:my_campus/core/widgets/custom_app_bar.dart';
 import 'package:my_campus/core/widgets/custom_bottom_nav.dart';
-import 'package:my_campus/injection_container.dart';
-import '../../dashboard/presentation/cubit/dashboard_cubit.dart';
-import '../../dashboard/presentation/pages/dashboard_page.dart';
-import '../../routine/presentation/cubit/routine_cubit.dart';
-import '../../routine/presentation/pages/routine_page.dart';
-import '../../profile/presentation/cubit/profile_cubit.dart';
-import '../../profile/presentation/pages/profile_page.dart';
-import 'package:my_campus/core/routes/app_routes.dart';
+import '../../../dashboard/presentation/pages/dashboard_page.dart';
+import '../../../profile/presentation/pages/profile_page.dart';
+import '../../../routine/presentation/pages/routine_page.dart';
 
 class MainNavigationShell extends StatefulWidget {
   final int initialIndex;
@@ -44,24 +39,18 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
   Widget build(BuildContext context) {
     final List<Widget> pages = [
       // Tab 0: Home (Dashboard)
-      BlocProvider(
-        create: (_) => sl<DashboardCubit>()..loadDashboard(),
-        child: DashboardPage(
-          onSwitchTab: _onTabSelected,
-          onNavigateRoute: (route) {
-            if (route == AppRoutes.attendance) {
-              Navigator.pushNamed(context, AppRoutes.attendance);
-            } else {
-              _showUnderConstructionSnackbar(route);
-            }
-          },
-        ),
+      DashboardPage(
+        onSwitchTab: _onTabSelected,
+        onNavigateRoute: (route) {
+          if (route == AppRoutes.attendance) {
+            Navigator.pushNamed(context, AppRoutes.attendance);
+          } else {
+            _showUnderConstructionSnackbar(route);
+          }
+        },
       ),
       // Tab 1: Classes (Routine)
-      BlocProvider(
-        create: (_) => sl<RoutineCubit>()..loadWeeklyRoutine(),
-        child: const RoutinePage(),
-      ),
+      const RoutinePage(),
       // Tab 2: Notices
       _buildTabPlaceholder(
         title: 'Campus Notices & Circulars',
@@ -75,10 +64,7 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
         icon: Icons.chat_bubble_rounded,
       ),
       // Tab 4: Profile
-      BlocProvider(
-        create: (_) => sl<ProfileCubit>()..loadProfile(),
-        child: const ProfilePage(),
-      ),
+      const ProfilePage(),
     ];
 
     final isDark = Theme.of(context).brightness == Brightness.dark;

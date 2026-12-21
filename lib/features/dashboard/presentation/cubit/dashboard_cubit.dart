@@ -23,9 +23,21 @@ class DashboardCubit extends Cubit<DashboardState> {
   }
 
   Future<void> registerEvent(String eventId) async {
+    final currentState = state;
     final result = await registerEventUseCase(eventId);
     result.fold(
-      (failure) => emit(DashboardError(message: failure.message)),
+      (failure) {
+        if (currentState is DashboardLoaded) {
+          emit(
+            DashboardLoaded(
+              data: currentState.data,
+              registrationError: failure.message,
+            ),
+          );
+        } else {
+          emit(DashboardError(message: failure.message));
+        }
+      },
       (data) => emit(DashboardLoaded(data: data)),
     );
   }

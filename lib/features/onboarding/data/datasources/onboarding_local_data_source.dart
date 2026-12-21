@@ -1,4 +1,5 @@
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../../../core/constants/storage_keys.dart';
 import '../../../../core/error/exceptions.dart';
 import '../models/onboarding_item_model.dart';
 
@@ -9,7 +10,8 @@ abstract class OnboardingLocalDataSource {
 }
 
 class OnboardingLocalDataSourceImpl implements OnboardingLocalDataSource {
-  static const String kHasCompletedOnboarding = 'has_completed_onboarding';
+  static const String kHasCompletedOnboarding =
+      StorageKeys.hasCompletedOnboarding;
 
   final SharedPreferences sharedPreferences;
 

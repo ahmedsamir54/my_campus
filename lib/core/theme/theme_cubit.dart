@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../constants/storage_keys.dart';
+
 class ThemeCubit extends Cubit<ThemeMode> {
-  static const String _themePrefKey = 'user_theme_mode';
   final SharedPreferences sharedPreferences;
 
   ThemeCubit({required this.sharedPreferences}) : super(ThemeMode.light) {
@@ -11,7 +12,7 @@ class ThemeCubit extends Cubit<ThemeMode> {
   }
 
   void _loadTheme() {
-    final isDark = sharedPreferences.getBool(_themePrefKey);
+    final isDark = sharedPreferences.getBool(StorageKeys.userThemeMode);
     if (isDark != null) {
       emit(isDark ? ThemeMode.dark : ThemeMode.light);
     }
@@ -19,12 +20,18 @@ class ThemeCubit extends Cubit<ThemeMode> {
 
   Future<void> toggleTheme() async {
     final newMode = state == ThemeMode.light ? ThemeMode.dark : ThemeMode.light;
-    await sharedPreferences.setBool(_themePrefKey, newMode == ThemeMode.dark);
+    await sharedPreferences.setBool(
+      StorageKeys.userThemeMode,
+      newMode == ThemeMode.dark,
+    );
     emit(newMode);
   }
 
   Future<void> setTheme(ThemeMode mode) async {
-    await sharedPreferences.setBool(_themePrefKey, mode == ThemeMode.dark);
+    await sharedPreferences.setBool(
+      StorageKeys.userThemeMode,
+      mode == ThemeMode.dark,
+    );
     emit(mode);
   }
 }

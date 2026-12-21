@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../../../core/constants/storage_keys.dart';
 import '../../../../core/error/exceptions.dart';
 import '../models/auth_user_model.dart';
 
@@ -15,10 +16,6 @@ abstract class AuthLocalDataSource {
 }
 
 class AuthLocalDataSourceImpl implements AuthLocalDataSource {
-  static const String _authTokenKey = 'auth_session_token_key';
-  static const String _authUserKey = 'auth_session_user_json_key';
-  static const String _rememberMeKey = 'auth_remember_me_key';
-
   final SharedPreferences sharedPreferences;
 
   AuthLocalDataSourceImpl({required this.sharedPreferences});
@@ -29,11 +26,15 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
     required bool rememberMe,
   }) async {
     try {
-      await sharedPreferences.setString(_authTokenKey, user.token);
-      await sharedPreferences.setString('auth_token', user.token);
       await sharedPreferences.setString(
-          _authUserKey, json.encode(user.toJson()));
-      await sharedPreferences.setBool(_rememberMeKey, rememberMe);
+        StorageKeys.authSessionToken,
+        user.token,
+      );
+      await sharedPreferences.setString(
+        StorageKeys.authUserJson,
+        json.encode(user.toJson()),
+      );
+      await sharedPreferences.setBool(StorageKeys.authRememberMe, rememberMe);
     } catch (e) {
       throw CacheException(
         message: 'Failed to cache authentication session: ${e.toString()}',
@@ -44,7 +45,7 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
   @override
   Future<String?> getCachedToken() async {
     try {
-      return sharedPreferences.getString(_authTokenKey);
+      return sharedPreferences.getString(StorageKeys.authSessionToken);
     } catch (e) {
       throw CacheException(
         message: 'Failed to read cached token: ${e.toString()}',
@@ -55,7 +56,7 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
   @override
   Future<AuthUserModel?> getCachedUser() async {
     try {
-      final jsonString = sharedPreferences.getString(_authUserKey);
+      final jsonString = sharedPreferences.getString(StorageKeys.authUserJson);
       if (jsonString != null && jsonString.isNotEmpty) {
         final Map<String, dynamic> jsonMap =
             json.decode(jsonString) as Map<String, dynamic>;
@@ -71,15 +72,14 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
 
   @override
   Future<bool> isRemembered() async {
-    return sharedPreferences.getBool(_rememberMeKey) ?? true;
+    return sharedPreferences.getBool(StorageKeys.authRememberMe) ?? true;
   }
 
   @override
   Future<void> clearSession() async {
     try {
-      await sharedPreferences.remove(_authTokenKey);
-      await sharedPreferences.remove('auth_token');
-      await sharedPreferences.remove(_authUserKey);
+      await sharedPreferences.remove(StorageKeys.authSessionToken);
+      await sharedPreferences.remove(StorageKeys.authUserJson);
     } catch (e) {
       throw CacheException(
         message: 'Failed to clear session: ${e.toString()}',

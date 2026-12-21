@@ -4,11 +4,13 @@ import '../../features/attendance/presentation/cubit/attendance_cubit.dart';
 import '../../features/attendance/presentation/pages/attendance_page.dart';
 import '../../features/auth/presentation/cubit/auth_cubit.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
-import '../../features/navigation/presentation/main_navigation_shell.dart';
+import '../../features/dashboard/presentation/cubit/dashboard_cubit.dart';
+import '../../features/navigation/presentation/pages/main_navigation_shell.dart';
 import '../../features/onboarding/presentation/cubit/onboarding_cubit.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
 import '../../features/profile/presentation/cubit/profile_cubit.dart';
 import '../../features/profile/presentation/pages/profile_page.dart';
+import '../../features/routine/presentation/cubit/routine_cubit.dart';
 import '../../injection_container.dart';
 
 class AppRoutes {
@@ -47,7 +49,20 @@ class AppRoutes {
         );
       case mainShell:
         return MaterialPageRoute(
-          builder: (_) => const MainNavigationShell(),
+          builder: (_) => MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (_) => sl<DashboardCubit>()..loadDashboard(),
+              ),
+              BlocProvider(
+                create: (_) => sl<RoutineCubit>()..loadWeeklyRoutine(),
+              ),
+              BlocProvider(
+                create: (_) => sl<ProfileCubit>()..loadProfile(),
+              ),
+            ],
+            child: const MainNavigationShell(),
+          ),
           settings: settings,
         );
       case attendance:

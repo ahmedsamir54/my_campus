@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 import '../../../../core/error/exceptions.dart';
 import '../../../../core/error/failures.dart';
-import '../../../../core/routes/app_launch_destination.dart';
+import '../../domain/entities/app_launch_destination.dart';
 import '../../domain/repositories/splash_repository.dart';
 import '../datasources/splash_local_data_source.dart';
 

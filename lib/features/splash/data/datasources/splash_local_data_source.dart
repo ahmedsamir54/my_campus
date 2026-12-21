@@ -1,6 +1,7 @@
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../../../core/constants/storage_keys.dart';
 import '../../../../core/error/exceptions.dart';
-import '../../../../core/routes/app_launch_destination.dart';
+import '../../domain/entities/app_launch_destination.dart';
 
 abstract class SplashLocalDataSource {
   Future<AppLaunchDestination> resolveInitialRoute();
@@ -9,10 +10,6 @@ abstract class SplashLocalDataSource {
 }
 
 class SplashLocalDataSourceImpl implements SplashLocalDataSource {
-  static const String kHasCompletedOnboarding = 'has_completed_onboarding';
-  static const String kAuthToken = 'auth_token';
-  static const String kAuthSessionToken = 'auth_session_token_key';
-
   final SharedPreferences sharedPreferences;
 
   SplashLocalDataSourceImpl({required this.sharedPreferences});
@@ -20,7 +17,8 @@ class SplashLocalDataSourceImpl implements SplashLocalDataSource {
   @override
   Future<bool> hasCompletedOnboarding() async {
     try {
-      return sharedPreferences.getBool(kHasCompletedOnboarding) ?? false;
+      return sharedPreferences.getBool(StorageKeys.hasCompletedOnboarding) ??
+          false;
     } catch (e) {
       throw CacheException(
         message: 'Failed to read onboarding status: ${e.toString()}',
@@ -31,8 +29,7 @@ class SplashLocalDataSourceImpl implements SplashLocalDataSource {
   @override
   Future<String?> getAuthToken() async {
     try {
-      return sharedPreferences.getString(kAuthToken) ??
-          sharedPreferences.getString(kAuthSessionToken);
+      return sharedPreferences.getString(StorageKeys.authSessionToken);
     } catch (e) {
       throw CacheException(
         message: 'Failed to read auth token: ${e.toString()}',

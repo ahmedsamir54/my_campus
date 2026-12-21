@@ -157,10 +157,6 @@ class DigitalIdCardWidget extends StatelessWidget {
                           color: const Color(0xFF6EE7B7),
                           width: 2,
                         ),
-                        image: DecorationImage(
-                          image: AssetImage(profile.avatarUrl),
-                          fit: BoxFit.cover,
-                        ),
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withValues(alpha: 0.2),
@@ -168,6 +164,19 @@ class DigitalIdCardWidget extends StatelessWidget {
                             offset: const Offset(0, 3),
                           ),
                         ],
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(12),
+                        child: profile.avatarUrl.isNotEmpty
+                            ? Image.asset(
+                                profile.avatarUrl,
+                                width: 72,
+                                height: 84,
+                                fit: BoxFit.cover,
+                                errorBuilder: (_, __, ___) =>
+                                    _buildAvatarFallback(),
+                              )
+                            : _buildAvatarFallback(),
                       ),
                     ),
                     // Verified Checkmark Dot
@@ -433,6 +442,21 @@ class DigitalIdCardWidget extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildAvatarFallback() {
+    return Container(
+      width: 72,
+      height: 84,
+      color: Colors.white.withValues(alpha: 0.12),
+      child: const Center(
+        child: Icon(
+          Icons.person_rounded,
+          size: 40,
+          color: Color(0xFFD1FAE5),
+        ),
       ),
     );
   }

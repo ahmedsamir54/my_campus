@@ -1,217 +1,130 @@
 # MyCampus — SoftTaqwa University Mobile Portal 🎓
 
-[![Download APK](https://img.shields.io/badge/Download%20APK-v1.0%20arm64%20(24.6%20MB)-00A651?logo=android&logoColor=white&style=for-the-badge)](https://github.com/ahmedsamir54/my_campus/raw/main/releases/MyCampus-v1.0-arm64.apk)
 [![Figma Design](https://img.shields.io/badge/Figma-Design%20System-F24E1E?logo=figma&logoColor=white&style=for-the-badge)](https://www.figma.com/board/8b2pyF8bwhxUE5ccD3QYiJ/MyCampus-%E2%80%94-SoftTaqwa-Design-System?node-id=0-1&t=A6f5gN4Dui6qBHRz-1)
 
-[![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
-[![Dart](https://img.shields.io/badge/Dart-3.x-0175C2?logo=dart&logoColor=white)](https://dart.dev)
+[![Flutter](https://img.shields.io/badge/Flutter-3.50.1-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
+[![Dart](https://img.shields.io/badge/Dart-3.14.0-0175C2?logo=dart&logoColor=white)](https://dart.dev)
 [![Architecture](https://img.shields.io/badge/Architecture-Clean%20%2B%20BLoC%20%2F%20Cubit-00A651?logo=blueprint&logoColor=white)](ARCHITECTURE.md)
-[![Tests](https://img.shields.io/badge/Tests-26%2F26%20Passed-10B981?logo=checkmarx&logoColor=white)](test/)
-[![Linter](https://img.shields.io/badge/Linter-0%20Issues-brightgreen?logo=dart)](analysis_options.yaml)
+[![Tests](https://img.shields.io/badge/Tests-29%2F29%20Passed-10B981?logo=checkmarx&logoColor=white)](test/)
 [![Theme](https://img.shields.io/badge/Theme-Light%20%26%20Dark%20Mode-131D28)](lib/core/theme/)
 
-> **MyCampus** is a next-generation mobile campus ecosystem designed for **SoftTaqwa University**. Engineered with **Clean Architecture**, **BLoC/Cubit**, and an enterprise-grade design system, MyCampus unifies academic life, routine schedules, attendance analytics, student identity, and campus resources into a unified, lightning-fast digital experience.
+> **MyCampus** is a mobile campus portal for **SoftTaqwa University**, engineered with **Clean Architecture**, **BLoC/Cubit**, and an offline-first mock data layer.
 
 ---
 
 ## ⚡ Quick Links & Evaluator Access
 
-| 📦 **Download APK** | 🎨 **Figma Design Board** | 📖 **Architecture Docs** |
+| 📦 **Releases** | 🎨 **Figma Design Board** | 📖 **Architecture Docs** |
 | :--- | :--- | :--- |
-| [**Download MyCampus-v1.0-arm64.apk**](https://github.com/ahmedsamir54/my_campus/raw/main/releases/MyCampus-v1.0-arm64.apk) <br/> *(Direct Android install • 24.6 MB)* | [**MyCampus — SoftTaqwa Design System**](https://www.figma.com/board/8b2pyF8bwhxUE5ccD3QYiJ/MyCampus-%E2%80%94-SoftTaqwa-Design-System?node-id=0-1&t=A6f5gN4Dui6qBHRz-1) <br/> *(Component tokens & UI mockups)* | [**Read Technical Blueprint**](ARCHITECTURE.md) <br/> *(Clean Architecture & BLoC state specs)* |
+| [**GitHub Releases**](https://github.com/ahmedsamir54/my_campus/releases) <br/> *(Publish APKs there rather than in Git)* | [**MyCampus — SoftTaqwa Design System**](https://www.figma.com/board/8b2pyF8bwhxUE5ccD3QYiJ/MyCampus-%E2%80%94-SoftTaqwa-Design-System?node-id=0-1&t=A6f5gN4Dui6qBHRz-1) <br/> *(Component tokens & UI mockups)* | [**Read Technical Blueprint**](ARCHITECTURE.md) <br/> *(Clean Architecture & BLoC state specs)* |
 
 ### 🔑 Demo Student Credentials (Instant Evaluation)
 
-The app comes with pre-configured mock data for evaluators to test all features immediately without account registration:
+The app ships with mock JSON data under `assets/mock_data/` and local `shared_preferences` caching for immediate evaluation without backend setup:
 
 > **Portal Login Credentials:**
 > - **Student ID / Email:** `CU-2023-8841` *(pre-filled by default)*
 > - **Password:** `password123` *(pre-filled by default)*
-> - **One-Tap Instant Entry:** Tap **"Sign In to Campus"** or tap **"Face ID"** / **"Touch ID"** for instant simulated biometric login.
+> - **One-Tap Entry:** Tap **"Sign In to Campus"** or **"Face ID" / "Touch ID"** *(simulated biometric flow)*.
 
 ---
 
-## 🎨 Design System & Board
+## 🎨 Design System & Typography
 
 - **Official Figma Design Workspace:**  
   👉 [**MyCampus — SoftTaqwa Design System**](https://www.figma.com/board/8b2pyF8bwhxUE5ccD3QYiJ/MyCampus-%E2%80%94-SoftTaqwa-Design-System?node-id=0-1&t=A6f5gN4Dui6qBHRz-1)
-
-The UI reflects the SoftTaqwa University visual identity:
 - **Brand Primary:** `#00A651` (SoftTaqwa Emerald)
 - **Deep Primary:** `#064E3B` & `#073A27`
 - **Mint Accents & Badges:** `#34D399` & `#D1FAE5`
 - **Dark Mode Canvas:** `#0B0F17` (Deep Obsidian) and `#131D28` / `#101B27` (Card Surface)
-- **Typography:** Modern Google Fonts [Inter](https://fonts.google.com/specimen/Inter) scale
+- **Offline-First Typography:** Bundled `Inter-Variable.ttf` under `assets/fonts/` (`GoogleFonts.config.allowRuntimeFetching = false`).
 
 ---
 
-## ⚡ Core Features & Capabilities
+## ⚡ Core Features & Implementation Status
 
-### 1. Unified Splash & Lifecycle Router
-- **Zero-Flicker Native Launch:** Native Android/iOS splash screen configured via `flutter_native_splash`, displaying the university emblem on pure white without secondary flutter stutter.
-- **Single-Display Onboarding Lifecycle:** Built-in persistence via `shared_preferences`. First-time users experience a smooth animated carousel; subsequent launches intelligently route directly to Login or Dashboard based on session token state.
+### Implemented
+1. **Unified Splash & Lifecycle Router (`splash`):**
+   - Native splash configured via `flutter_native_splash` with `ResolveInitialRouteUseCase` routing to Onboarding, Login, or Dashboard.
+2. **One-Time Onboarding (`onboarding`):**
+   - Persistent `StorageKeys.hasCompletedOnboarding` flag via `shared_preferences` through `OnboardingCubit`.
+3. **SSO Login & Session Management (`auth`):**
+   - Pre-filled demo credentials, **simulated** Face ID / Touch ID biometric login, session token caching, and working logout (`LogoutUseCase`).
+4. **Smart Academic Dashboard (`dashboard`):**
+   - Campus hero banner, next-class card, 8-tile quick actions grid (with `94%` attendance badge), featured event RSVP with non-destructive error handling, and full light/dark theme support.
+5. **Interactive Routine & Schedule (`routine`):**
+   - 5-day horizontal date selector, ongoing lecture card with elapsed progress, and upcoming lecture timeline with dark mode support.
+6. **Attendance Analytics & Absence Simulator (`attendance`):**
+   - Circular gauge (`percent_indicator`), safe-zone absence calculator (`AttendanceCalculator` domain service), and simulated what-if projections.
+   - *(Note: camera QR check-in is planned / not yet wired to a camera plugin.)*
+7. **Digital PVC Student ID Card (`profile`):**
+   - Card render with QR code (`qr_flutter`), Code-128 barcode (`barcode_widget`), safe icon fallback when no student avatar image is present, academic metrics, settings toggles, and logout confirmation.
+   - *(Note: NFC tap pass and hardware biometrics are simulated UI.)*
 
-### 2. Secure SSO Authentication & Biometrics
-- **Multi-Factor Access:** Standard university credentials with student email validation (`@softtaqwa.edu`).
-- **Hardware Biometrics:** Seamless Touch ID & Face ID integration with immediate token caching and auto-login capabilities.
-- **Session Management:** Secure local storage token handling and immediate cache invalidation upon logout.
-
-### 3. Smart Academic Dashboard
-- **Campus Hero:** Dynamic university landmark banner with real-time weather and semester telemetry (`Central University • Spring '26`).
-- **Live Next Class Card:** Real-time countdown widget (`In 15m`), course title, instructor, room code, and class state.
-- **8-Tile Quick Actions Grid:** Rapid navigation to Notices, Classes, Attendance (with live 94% badge), Results, Assignments, Events, Profile, and More.
-- **Featured University Events:** Interactive registration banner for major campus happenings (e.g., Annual AI & Robotics Hackathon 2026).
-- **Full Dark & Light Themes:** Toggleable via the top navigation bar with complete palette adaptation across cards, text, and icons.
-
-### 4. Interactive Routine & Schedule
-- **5-Day Horizontal Date Selector:** Animated date strip with active day highlighting and today indicators.
-- **Live Ongoing Lecture Tracking:** Highlights ongoing classes with elapsed time bars, professor information, room details, and indoor wayfinding modals.
-- **Lecture Notes & Rubric Downloads:** Quick attachment downloads and grading rubric inspections directly from the timeline.
-- **Complete Dark Mode Support:** Deep obsidian surfaces, neon green live badges, and contrast-optimized readability.
-
-### 5. Attendance Analytics & Simulation
-- **Circular Attendance Gauge:** High-resolution SVG-style 89% visual gauge with safe-zone indicators.
-- **Safe-Zone Absence Calculator:** Real-time calculation showing how many lectures can be safely missed without falling below university requirements.
-- **QR / Barcode Check-In:** Rapid attendance logging via camera scanner.
-
-### 6. Digital PVC Student ID Card
-- **Emulated PVC Card:** Authentic student card render with photo, university crest, student ID number, barcode, and QR code.
-- **Contactless NFC Pass:** Emulated contactless turnstile/library access pass.
+### Planned (Roadmap Modules — Empty Scaffolds)
+- `academics` (CGPA trend chart & predictive grade slider)
+- `assignments` (deliverables & submission states)
+- `events` (campus events & digital tickets)
+- `messaging` (faculty channels & live office hours)
+- `notices` (circulars feed & PDF downloads)
+- `services` (campus services directory)
 
 ---
 
-## 🏗️ Software Architecture
+## 🛠️ Tech Stack & Toolchain
 
-The application strictly implements **Clean Architecture** combined with **MVVM (Model-View-ViewModel)** using **BLoC / Cubit** in a **feature-first** modular layout:
-
-```
-lib/
-├── app.dart                          # Root MaterialApp & global theme configuration
-├── injection_container.dart          # Service Locator (get_it) dependency wiring
-├── main.dart                         # Entry point & platform initialization
-│
-├── core/                             # Cross-cutting concerns & shared foundations
-│   ├── constants/                    # Colors, typography, asset paths, strings
-│   ├── error/                        # Failures (Domain) and Exceptions (Data)
-│   ├── routes/                       # AppRoutes & navigation route generator
-│   ├── theme/                        # AppTheme (Light/Dark) & ThemeCubit
-│   ├── usecases/                     # Base UseCase<Type, Params> contracts
-│   └── widgets/                      # Shared reusable UI atoms & molecules
-│
-└── features/                         # Feature-first modular layers
-    ├── auth/                         # Authentication & Biometrics
-    ├── onboarding/                   # Onboarding carousel & lifecycle persistence
-    ├── splash/                       # Initial route resolver & launcher router
-    ├── dashboard/                    # Campus home & quick actions
-    ├── routine/                      # Timetable, live lectures, schedule
-    ├── attendance/                   # Circular gauge & simulation
-    ├── profile/                      # Digital PVC Student ID & settings
-    └── navigation/                   # Root bottom navigation shell
-```
-
-Each feature adheres to the strict 3-tier boundary:
-```
-feature/
-├── data/
-│   ├── datasources/                  # Local (SharedPreferences) & Remote (API/JSON)
-│   ├── models/                       # JSON serialization & Entity mappers
-│   └── repositories/                 # Concrete repository implementations
-├── domain/
-│   ├── entities/                     # Pure business domain entities
-│   ├── repositories/                 # Abstract contracts
-│   └── usecases/                     # Single-purpose business transaction interactors
-└── presentation/
-    ├── cubit/                        # BLoC / Cubit business logic state managers
-    ├── pages/                        # Screen views
-    └── widgets/                      # Scoped UI components
-```
-
-For complete technical specifications, see [ARCHITECTURE.md](ARCHITECTURE.md).
-
----
-
-## 🛠️ Tech Stack & Dependencies
-
-| Category | Technology / Package | Purpose |
+| Component | Version / Package | Purpose |
 | :--- | :--- | :--- |
-| **Framework** | Flutter 3.x / Dart 3.x | Cross-platform mobile development |
-| **Architecture** | Clean Architecture (Feature-First) | Enterprise separation of concerns |
-| **State Management** | `flutter_bloc` (v8.1+) | Predictable, unidirectional reactive state |
-| **Dependency Injection** | `get_it` (v7.6+) | Service locator & loose coupling |
-| **Functional Error Handling** | `dartz` (v0.10+) | Monadic `Either<Failure, T>` return types |
-| **Value Equality** | `equatable` (v2.0+) | Value-based state & entity comparisons |
-| **Typography** | `google_fonts` (Inter) | Typography system conforming to design guide |
-| **Local Persistence** | `shared_preferences` | Onboarding lifecycle flags, tokens, theme mode |
-| **Splash & Icons** | `flutter_native_splash`, `flutter_launcher_icons` | Zero-flicker native branding |
+| **Flutter SDK** | `3.50.1` (`stable`) | Cross-platform mobile framework |
+| **Dart SDK** | `3.14.0` (`^3.10.7`) | Language runtime |
+| **Android Build** | Gradle `9.3.1` / AGP `9.1.1` / Kotlin `2.4.10` | Android build toolchain (`kotlin.incremental=false` on Windows multi-drive setups) |
+| **State Management** | `flutter_bloc` (`^8.1.6`) | Cubit-based unidirectional state |
+| **DI** | `get_it` (`^7.7.0`) | Service locator |
+| **Functional Errors** | `dartz` (`^0.10.1`) | `Either<Failure, T>` error handling |
+| **Value Equality** | `equatable` (`^2.0.7`) | Immutable state & entity equality |
+| **Persistence** | `shared_preferences` (`^2.3.2`) | Onboarding flags, session tokens, theme mode |
+| **Fonts** | Bundled `Inter-Variable.ttf` | Offline-first typography |
+| **Visuals** | `percent_indicator`, `qr_flutter`, `barcode_widget` | Gauge, QR, and Code-128 barcode |
 
 ---
 
 ## 🚀 Getting Started
 
 ### Prerequisites
-- [Flutter SDK](https://docs.flutter.dev/get-started/install) (`>=3.3.0 <4.0.0`)
-- [Dart SDK](https://dart.dev/get-dart) (`>=3.0.0 <4.0.0`)
+- Flutter SDK `3.50.1` (Dart `3.14.0`) — minimum locked constraint Dart `>=3.10.7 <4.0.0`
 - Android Studio / Xcode / VS Code with Flutter extensions
-- A physical device or emulator/simulator (iOS / Android)
+- Java 17 (for Android builds)
 
 ### Installation & Run
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/ahmedsamir54/my_campus.git
-   cd my_campus
-   ```
-
-2. **Install project dependencies:**
-   ```bash
-   flutter pub get
-   ```
-
-3. **Verify code quality:**
-   ```bash
-   flutter analyze
-   ```
-   *(Expected: `No issues found!`)*
-
-4. **Execute test suite:**
-   ```bash
-   flutter test
-   ```
-   *(Expected: `All 26 tests passed!`)*
-
-5. **Launch the application:**
-   ```bash
-   flutter run
-   ```
+```bash
+git clone https://github.com/ahmedsamir54/my_campus.git
+cd my_campus
+flutter pub get
+flutter analyze
+flutter test
+flutter build apk --debug
+flutter run
+```
 
 ---
 
-## 🧪 Testing & Code Quality
+## 🧪 Testing & Verification
 
-The codebase enforces strict test coverage across data parsing, repository implementations, domain use cases, and cubit state transitions:
+Latest verified checks:
+- **`flutter analyze`:** `0` errors, `0` warnings *(39 `info` notices for `package:flutter/material.dart` deprecation on Flutter 3.50.1).*
+- **`flutter test`:** **`29 / 29` passed.**
+- **`flutter build apk --debug`:** **`√ Built build\app\outputs\flutter-apk\app-debug.apk`.**
 
-```text
-00:01 +26: All tests passed!
-```
-
-Key test suites include:
-- `test/features/onboarding/onboarding_test.dart` — Single-display lifecycle persistence logic.
-- `test/features/auth/auth_test.dart` — Credential & biometric login flow and session caching.
-- `test/features/splash/splash_test.dart` — Initial route resolution to Onboarding, Login, or Dashboard.
+Test suites:
+- `test/widget_test.dart` — `MyCampusApp` login screen smoke test.
+- `test/features/onboarding/onboarding_test.dart` — Onboarding model, persistence, Cubit, and splash lifecycle logic.
+- `test/features/auth/auth_test.dart` — Auth model, login, biometric simulation, and logout session clearing.
+- `test/features/splash/splash_test.dart` — Initial route resolution.
+- `test/features/dashboard/dashboard_cubit_test.dart` — Dashboard loading and non-destructive event registration error state.
 - `test/features/attendance/attendance_test.dart` — Absence projection & safe-zone calculation.
 - `test/features/routine/routine_test.dart` — Daily lecture parsing & schedule switching.
 - `test/features/profile/profile_test.dart` — Student ID serialization and local preferences.
-
----
-
-## 📝 Recent Development Milestones
-
-- **Production APK Release Compilation:** Compiled standalone release APK (`56.5 MB`) for evaluator testing and direct device side-loading.
-- **Native App Launcher Icon & Splash Unification:** Embedded the custom SoftTaqwa University green graduation badge as the native app icon and eliminated secondary splash flicker.
-- **Onboarding Single-Display Lifecycle:** Enforced `kHasCompletedOnboarding` flag in local persistence to ensure first-time onboarding displays only once.
-- **Complete Dashboard Dark Mode:** Full adaptation of the campus hero, quick action cards, next class widget, and typography to obsidian and deep emerald surfaces.
-- **Routine & Schedule Dark Mode:** Implemented dark mode across the timetable strip, active ongoing class card with live indicators, and upcoming lecture cards.
-- **Avatar Styling Refinement:** Restored the clean icon avatar aesthetic with dynamic online status badge.
 
 ---
 

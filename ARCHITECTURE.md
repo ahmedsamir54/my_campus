@@ -19,12 +19,14 @@ graph TD
         State -->|Rebuilds| View
     end
 
-    subgraph Domain Layer [Domain Layer: Enterprise Business Rules]
+    subgraph Domain Layer [Domain Layer: Pure Dart Business Rules]
         UseCase[UseCases / Interactors]
+        Service[Domain Services]
         Entity[Domain Entities]
         RepoContract[Repository Interfaces]
         Cubit -->|Calls| UseCase
         UseCase -->|Executes with| Entity
+        UseCase -->|Uses| Service
         UseCase -->|Accesses via| RepoContract
     end
 
@@ -40,10 +42,11 @@ graph TD
 ```
 
 ### Key Architectural Tenets
-1. **Separation of Concerns (SoC):** UI never directly accesses network, cache, or raw repository layers.
-2. **Single Responsibility Principle (SRP):** Each UseCase represents one concrete business transaction (e.g., `GetNextClassUseCase`, `CalculateEligibilityUseCase`).
-3. **Dependency Inversion Principle (DIP):** Presentation and Domain layers depend on abstract contracts. Implementations are injected via `get_it`.
-4. **Deterministic Error Handling:** Domain operations return `Either<Failure, T>` using `dartz` to eliminate unhandled exceptions in the presentation layer.
+1. **Separation of Concerns (SoC):** UI widgets never directly access `SharedPreferences`, data sources, or repositories.
+2. **Single Responsibility Principle (SRP):** Each UseCase represents one concrete business transaction (e.g., `LoginWithCredentialsUseCase`, `LogoutUseCase`, `ResolveInitialRouteUseCase`).
+3. **Dependency Inversion Principle (DIP):** Presentation and Domain layers depend on abstract contracts; implementations are registered in `injection_container.dart` using `get_it`.
+4. **Deterministic Error Handling:** Domain operations return `Either<Failure, T>` via `dartz`.
+5. **Offline-First Design:** Typography uses the bundled `Inter-Variable.ttf` (`GoogleFonts.config.allowRuntimeFetching = false`), and remote data sources simulate API responses from local `assets/mock_data/*.json` cached in `SharedPreferences`.
 
 ---
 
@@ -51,59 +54,50 @@ graph TD
 
 ```text
 lib/
-├── app.dart                          # Root MaterialApp, MultiBlocProvider, global theme wiring
+├── app.dart                          # Root MaterialApp, ThemeCubit provider, routing
 ├── injection_container.dart          # Service Locator (get_it) dependency wiring
-├── main.dart                         # Main entry point & platform initialization
+├── main.dart                         # Native splash preserve, DI init, initial route resolution
 │
 ├── core/                             # Cross-cutting concerns & shared foundations
 │   ├── constants/
-│   │   ├── app_assets.dart           # Static asset & SVG paths
-│   │   ├── app_colors.dart           # SoftTaqwa emerald green, mint, background, card tints
-│   │   ├── app_strings.dart          # App strings & labels
-│   │   └── app_typography.dart       # Typography scale (GoogleFonts Inter)
+│   │   ├── app_assets.dart           # Static asset paths (app_logo.png, campus_banner.jpg)
+│   │   ├── app_colors.dart           # SoftTaqwa emerald green, mint, background, dark surfaces
+│   │   ├── app_strings.dart          # Shared string constants (unused placeholder)
+│   │   ├── app_typography.dart       # Bundled Inter font scale
+│   │   └── storage_keys.dart         # Centralized SharedPreferences keys
 │   ├── error/
 │   │   ├── exceptions.dart           # Data source runtime exceptions
 │   │   └── failures.dart             # Domain failure abstractions (Equatable)
 │   ├── routes/
-│   │   └── app_routes.dart           # Route definitions & router generator
+│   │   └── app_routes.dart           # Route definitions & MultiBlocProvider wiring
 │   ├── theme/
-│   │   ├── app_theme.dart            # Material 3 light/dark themes
+│   │   ├── app_theme.dart            # Material 3 light/dark themes with bundled Inter
 │   │   └── theme_cubit.dart          # Light/Dark mode switcher with SharedPreferences
 │   ├── usecases/
 │   │   └── usecase.dart              # Base UseCase<Type, Params> abstract contract
 │   └── widgets/                      # Shared reusable UI primitives
-│       ├── app_button.dart           # Primary CTA, outline, secondary buttons
-│       ├── app_text_field.dart       # Form & search input fields
-│       ├── custom_app_bar.dart       # University app bar with status badges & student avatar
-│       ├── custom_bottom_nav.dart    # 5-tab bottom navigation with active indicators
-│       ├── status_badge.dart         # Status indicators (In 15m, 94%, Urgent Memo)
-│       └── metric_card.dart          # Reusable card containers with borders & shadows
+│       ├── app_button.dart
+│       ├── app_text_field.dart
+│       ├── custom_app_bar.dart
+│       ├── custom_bottom_nav.dart
+│       ├── metric_card.dart
+│       └── status_badge.dart
 │
 └── features/                         # Feature-first modules
-    ├── navigation/                   # Root shell holding the 5-tab BottomNavigationBar
-    ├── dashboard/                    # Screen 1: Dashboard (Hero, Next Class, 8 Quick Actions, Hackathon)
-    │   ├── data/
-    │   │   ├── datasources/
-    │   │   ├── models/
-    │   │   └── repositories/
-    │   ├── domain/
-    │   │   ├── entities/
-    │   │   ├── repositories/
-    │   │   └── usecases/
-    │   └── presentation/
-    │       ├── cubit/
-    │       ├── pages/
-    │       └── widgets/
-    ├── routine/                      # Screen 2: Class Routine & live lecture timeline
-    ├── attendance/                   # Screen 3: 89% circular gauge, risk levels & QR scanner
-    ├── profile/                      # Screen 4: PVC Digital ID, Barcode/QR, Biometrics & NFC
-    ├── assignments/                  # Assignment deliverables & submission states
-    ├── academics/                    # CGPA line chart & predictive grade slider
-    ├── auth/                         # Student SSO login & Biometrics prompt
-    ├── notices/                      # Campus circulars feed & PDF download simulator
-    ├── events/                       # Campus events & active digital ticket
-    ├── messaging/                    # Academic messaging channels & live office hours
-    └── services/                     # Campus services directory & digital card wallet
+    ├── auth/                         # [Implemented] SSO login, simulated biometrics, LogoutUseCase, GetCurrentUserUseCase
+    ├── onboarding/                   # [Implemented] First-launch carousel & persistent flag
+    ├── splash/                       # [Implemented] Domain entity AppLaunchDestination & initial route resolver
+    ├── navigation/                   # [Implemented] presentation/pages/main_navigation_shell.dart (5-tab IndexedStack)
+    ├── dashboard/                    # [Implemented] Hero, Next Class, 8 Quick Actions (94% badge), event RSVP
+    ├── routine/                      # [Implemented] 5-day selector, live lecture card, upcoming timeline
+    ├── attendance/                   # [Implemented] Circular gauge, AttendanceCalculator domain service, simulator
+    ├── profile/                      # [Implemented] PVC Digital ID, QR/Code-128, avatar fallback, settings, logout
+    ├── academics/                    # [Planned] Empty scaffold (.gitkeep)
+    ├── assignments/                  # [Planned] Empty scaffold (.gitkeep)
+    ├── events/                       # [Planned] Empty scaffold (.gitkeep)
+    ├── messaging/                    # [Planned] Empty scaffold (.gitkeep)
+    ├── notices/                      # [Planned] Empty scaffold (.gitkeep)
+    └── services/                     # [Planned] Empty scaffold (.gitkeep)
 ```
 
 ---
@@ -111,50 +105,39 @@ lib/
 ## 3. Layer Breakdown & Contracts
 
 ### A. Domain Layer (Pure Dart)
-* **Entities:** Plain Dart classes extending `Equatable` containing enterprise data.
+* **Entities:** Plain Dart classes extending `Equatable` (including `AppLaunchDestination` under `features/splash/domain/entities/`).
+* **Domain Services:** Pure business calculation logic such as `AttendanceCalculator` (`features/attendance/domain/services/`).
 * **Repositories (Contracts):** Abstract classes specifying data operations.
-* **UseCases:** Callable classes implementing:
-  ```dart
-  abstract class UseCase<Type, Params> {
-    Future<Either<Failure, Type>> call(Params params);
-  }
-  ```
+* **UseCases:** Callable classes implementing `UseCase<Type, Params>`.
 
 ### B. Data Layer
-* **Models:** Extend Domain Entities and provide serialization (`fromJson`, `toJson`).
-* **Data Sources:** Abstract contracts for remote APIs, local caches, or mock data sources.
-* **Repositories (Implementations):** Coordinate between data sources, catch `Exceptions`, and return `Left(Failure)` or `Right(Data)`.
+* **Models:** Extend Domain Entities with `fromJson` / `toJson`.
+* **Data Sources:** Local (`SharedPreferences` using `StorageKeys`) and simulated Remote (`assets/mock_data/*.json`).
+* **Repositories (Implementations):** Coordinate data sources, map `Exceptions` to `Failures`, and invoke domain services where needed.
 
 ### C. Presentation Layer (MVVM + Cubit)
-* **Cubit:** Manages state transitions and emits immutable states:
-  * `StateInitial`
-  * `StateLoading`
-  * `StateLoaded<T>`
-  * `StateError`
-* **Widgets:** Use `BlocBuilder`, `BlocConsumer`, and `BlocListener` to reactively render based on the current Cubit state.
+* **Cubits:** Scoped per route via `AppRoutes.onGenerateRoute` (`BlocProvider` / `MultiBlocProvider`). `ThemeCubit` is provided globally in `MyCampusApp`.
+* **Widgets:** Consume Cubit states with `BlocBuilder` / `BlocConsumer` without directly accessing `get_it` (`sl`) or `SharedPreferences`.
 
 ---
 
-## 4. Dependency Injection (`injection_container.dart`)
+## 4. Toolchain & Packages
 
-All dependencies are registered centrally using `get_it`:
-* **Factories:** Cubits / ViewModels (fresh instance per lifecycle or scoped provider).
-* **Lazy Singletons:** UseCases, Repositories, DataSources, and external clients (`SharedPreferences`).
+* **Flutter:** `3.50.1` (`Dart 3.14.0`)
+* **Android:** Gradle `9.3.1`, AGP `9.1.1`, Kotlin `2.4.10`, Java 17 (`kotlin.incremental=false`, `android.builtInKotlin=false`, `android.newDsl=false`)
 
----
-
-## 5. Technology Stack & Packages
-
-| Package | Purpose |
-| :--- | :--- |
-| **`flutter_bloc`** | BLoC / Cubit state management. |
-| **`get_it`** | Service locator for dependency injection. |
-| **`dartz`** | Functional programming primitives (`Either<Failure, T>`). |
-| **`equatable`** | Value equality for entities, failures, and states. |
-| **`shared_preferences`** | Theme and session persistence. |
-| **`google_fonts`** | Inter typography matching design guidelines. |
-| **`percent_indicator`** | Circular attendance gauge (89%) and linear progress bars. |
-| **`fl_chart`** | Smooth semester progression CGPA trend line chart. |
-| **`qr_flutter`** | Real-time QR code generation for Student ID and Event passes. |
-| **`barcode_widget`** | 1D Code-128 barcode rendering on the Student ID pass. |
-| **`intl`** | Date and time formatting. |
+| Package | Status | Purpose |
+| :--- | :--- | :--- |
+| **`flutter_bloc`** | Active (`8.1.6`) | Cubit state management |
+| **`get_it`** | Active (`7.7.0`) | Service locator for DI |
+| **`dartz`** | Active (`0.10.1`) | `Either<Failure, T>` error handling |
+| **`equatable`** | Active (`2.1.0`) | Value equality for entities, failures, and states |
+| **`shared_preferences`** | Active (`2.5.5`) | Theme, onboarding, and session persistence |
+| **`percent_indicator`** | Active (`4.2.4`) | Circular attendance gauge and progress bars |
+| **`qr_flutter`** | Active (`4.1.0`) | QR code rendering on Digital Student ID |
+| **`barcode_widget`** | Active (`2.0.4`) | Code-128 barcode rendering on Digital Student ID |
+| **`google_fonts`** | Config only (`6.3.3`) | Used solely to set `allowRuntimeFetching = false` (fonts are bundled in `assets/fonts/Inter-Variable.ttf`) |
+| **`fl_chart`** | Unused (`0.70.2`) | Reserved for planned `academics` CGPA chart |
+| **`intl`** | Unused (`0.19.0`) | Reserved for future date/time formatting |
+| **`flutter_svg`** | Unused (`2.3.0`) | Reserved for future SVG assets |
+| **`cupertino_icons`** | Unused (`1.0.9`) | Template default |

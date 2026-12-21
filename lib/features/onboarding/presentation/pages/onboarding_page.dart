@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_typography.dart';
 import '../../../../core/routes/app_routes.dart';
-import '../../../../injection_container.dart';
-import '../../data/datasources/onboarding_local_data_source.dart';
 import '../../domain/entities/onboarding_item.dart';
 import '../cubit/onboarding_cubit.dart';
 import '../cubit/onboarding_state.dart';
@@ -50,13 +47,8 @@ class _OnboardingPageState extends State<OnboardingPage>
   }
 
   Future<void> _completeAndNavigateToLogin() async {
-    final prefs = sl<SharedPreferences>();
-    await prefs.setBool(
-      OnboardingLocalDataSourceImpl.kHasCompletedOnboarding,
-      true,
-    );
+    await context.read<OnboardingCubit>().completeOnboarding();
     if (!mounted) return;
-    context.read<OnboardingCubit>().completeOnboarding();
     Navigator.pushReplacementNamed(context, AppRoutes.login);
   }
 
