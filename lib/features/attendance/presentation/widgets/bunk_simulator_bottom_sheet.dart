@@ -202,7 +202,7 @@ class _BunkSimulatorBottomSheetState extends State<BunkSimulatorBottomSheet> {
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
               shrinkWrap: true,
               itemCount: courses.length,
-              separatorBuilder: (_, __) => const Divider(height: 16),
+              separatorBuilder: (_, _) => const Divider(height: 16),
               itemBuilder: (context, index) {
                 final course = courses[index];
                 final currentSkips = _skips[course.courseId] ?? 0;

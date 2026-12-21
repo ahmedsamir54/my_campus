@@ -132,7 +132,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
               ),
             ],
             if (isDashboard) const Spacer(),
-            if (actions != null) ...actions!,
+            ...?actions,
             if (actions == null) ...[
               // Theme Toggle Button with Green Active Indicator Dot
               InkWell(
