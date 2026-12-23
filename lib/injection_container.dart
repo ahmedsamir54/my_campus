@@ -83,6 +83,15 @@ import 'features/messaging/domain/usecases/mark_channel_read_usecase.dart';
 import 'features/messaging/domain/usecases/send_message_usecase.dart';
 import 'features/messaging/presentation/cubit/messaging_cubit.dart';
 
+// Assignments feature
+import 'features/assignments/data/datasources/assignments_local_data_source.dart';
+import 'features/assignments/data/datasources/assignments_remote_data_source.dart';
+import 'features/assignments/data/repositories/assignments_repository_impl.dart';
+import 'features/assignments/domain/repositories/assignments_repository.dart';
+import 'features/assignments/domain/usecases/get_assignments_usecase.dart';
+import 'features/assignments/domain/usecases/submit_assignment_usecase.dart';
+import 'features/assignments/presentation/cubit/assignments_cubit.dart';
+
 final sl = GetIt.instance;
 
 Future<void> initDependencies() async {
@@ -323,6 +332,32 @@ Future<void> initDependencies() async {
       getChannelsUseCase: sl(),
       sendMessageUseCase: sl(),
       markChannelReadUseCase: sl(),
+    ),
+  );
+
+  //! Feature: Assignments
+  sl.registerLazySingleton<AssignmentsRemoteDataSource>(
+    () => AssignmentsRemoteDataSourceImpl(),
+  );
+  sl.registerLazySingleton<AssignmentsLocalDataSource>(
+    () => AssignmentsLocalDataSourceImpl(sharedPreferences: sl()),
+  );
+  sl.registerLazySingleton<AssignmentsRepository>(
+    () => AssignmentsRepositoryImpl(
+      remoteDataSource: sl(),
+      localDataSource: sl(),
+    ),
+  );
+  sl.registerLazySingleton(
+    () => GetAssignmentsUseCase(repository: sl()),
+  );
+  sl.registerLazySingleton(
+    () => SubmitAssignmentUseCase(repository: sl()),
+  );
+  sl.registerFactory(
+    () => AssignmentsCubit(
+      getAssignmentsUseCase: sl(),
+      submitAssignmentUseCase: sl(),
     ),
   );
 }
