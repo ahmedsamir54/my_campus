@@ -45,6 +45,8 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
         onNavigateRoute: (route) {
           if (route == AppRoutes.attendance) {
             Navigator.pushNamed(context, AppRoutes.attendance);
+          } else if (route == AppRoutes.assignments) {
+            Navigator.pushNamed(context, AppRoutes.assignments);
           } else if (route == AppRoutes.notices) {
             _onTabSelected(2);
           } else if (route == AppRoutes.messaging) {

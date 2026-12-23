@@ -1,0 +1,64 @@
+{
+  "assignments": [
+    {
+      "id": "asg_001",
+      "courseCode": "CS301",
+      "courseTitle": "Computer Networks",
+      "title": "Lab 4: Wireshark TCP Handshake Analysis",
+      "description": "Capture and annotate a full TCP three-way handshake, window scaling, and teardown trace using Wireshark. Submit a single PDF report with screenshots.",
+      "dueDate": "Oct 15, 2026",
+      "dueLabel": "Due in 2 days",
+      "points": 20,
+      "status": "Pending",
+      "weight": "10% of grade"
+    },
+    {
+      "id": "asg_002",
+      "courseCode": "AI210",
+      "courseTitle": "Machine Learning Foundations",
+      "title": "Assignment 2: Logistic Regression from Scratch",
+      "description": "Implement regularized logistic regression using NumPy only and evaluate precision, recall, and ROC-AUC on the campus energy dataset.",
+      "dueDate": "Oct 18, 2026",
+      "dueLabel": "Due in 5 days",
+      "points": 30,
+      "status": "Pending",
+      "weight": "15% of grade"
+    },
+    {
+      "id": "asg_003",
+      "courseCode": "SE305",
+      "courseTitle": "Software Architecture",
+      "title": "Clean Architecture Case Study",
+      "description": "Submit an architectural diagram and layer-boundary audit for a mobile Flutter application.",
+      "dueDate": "Oct 10, 2026",
+      "dueLabel": "Submitted Oct 09",
+      "points": 25,
+      "status": "Submitted",
+      "weight": "10% of grade"
+    },
+    {
+      "id": "asg_004",
+      "courseCode": "DB204",
+      "courseTitle": "Database Systems",
+      "title": "ER Diagram & BCNF Normalization",
+      "description": "Design a normalized schema for a university course-registration system and justify every functional dependency decomposition.",
+      "dueDate": "Oct 08, 2026",
+      "dueLabel": "Overdue by 5 days",
+      "points": 15,
+      "status": "Overdue",
+      "weight": "5% of grade"
+    },
+    {
+      "id": "asg_005",
+      "courseCode": "CS411",
+      "courseTitle": "Operating Systems Lab",
+      "title": "CPU Scheduling Simulator",
+      "description": "Compare FCFS, Round Robin, and Shortest Remaining Time First scheduling policies using average turnaround and waiting time.",
+      "dueDate": "Oct 05, 2026",
+      "dueLabel": "Submitted Oct 04",
+      "points": 20,
+      "status": "Submitted",
+      "weight": "10% of grade"
+    }
+  ]
+}
