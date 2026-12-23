@@ -5,6 +5,8 @@ import '../../features/attendance/presentation/pages/attendance_page.dart';
 import '../../features/auth/presentation/cubit/auth_cubit.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/dashboard/presentation/cubit/dashboard_cubit.dart';
+import '../../features/messaging/presentation/cubit/messaging_cubit.dart';
+import '../../features/messaging/presentation/pages/messaging_page.dart';
 import '../../features/navigation/presentation/pages/main_navigation_shell.dart';
 import '../../features/notices/presentation/cubit/notices_cubit.dart';
 import '../../features/notices/presentation/pages/notices_page.dart';
@@ -63,6 +65,9 @@ class AppRoutes {
                 create: (_) => sl<NoticesCubit>()..loadNotices(),
               ),
               BlocProvider(
+                create: (_) => sl<MessagingCubit>()..loadChannels(),
+              ),
+              BlocProvider(
                 create: (_) => sl<ProfileCubit>()..loadProfile(),
               ),
             ],
@@ -83,6 +88,14 @@ class AppRoutes {
           builder: (_) => BlocProvider(
             create: (_) => sl<NoticesCubit>()..loadNotices(),
             child: const NoticesPage(),
+          ),
+          settings: settings,
+        );
+      case messaging:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => sl<MessagingCubit>()..loadChannels(),
+            child: const MessagingPage(),
           ),
           settings: settings,
         );

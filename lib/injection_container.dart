@@ -73,6 +73,16 @@ import 'features/notices/domain/usecases/get_notices_usecase.dart';
 import 'features/notices/domain/usecases/mark_notice_read_usecase.dart';
 import 'features/notices/presentation/cubit/notices_cubit.dart';
 
+// Messaging feature
+import 'features/messaging/data/datasources/messaging_local_data_source.dart';
+import 'features/messaging/data/datasources/messaging_remote_data_source.dart';
+import 'features/messaging/data/repositories/messaging_repository_impl.dart';
+import 'features/messaging/domain/repositories/messaging_repository.dart';
+import 'features/messaging/domain/usecases/get_channels_usecase.dart';
+import 'features/messaging/domain/usecases/mark_channel_read_usecase.dart';
+import 'features/messaging/domain/usecases/send_message_usecase.dart';
+import 'features/messaging/presentation/cubit/messaging_cubit.dart';
+
 final sl = GetIt.instance;
 
 Future<void> initDependencies() async {
@@ -283,6 +293,36 @@ Future<void> initDependencies() async {
     () => NoticesCubit(
       getNoticesUseCase: sl(),
       markNoticeReadUseCase: sl(),
+    ),
+  );
+
+  //! Feature: Messaging
+  sl.registerLazySingleton<MessagingRemoteDataSource>(
+    () => MessagingRemoteDataSourceImpl(),
+  );
+  sl.registerLazySingleton<MessagingLocalDataSource>(
+    () => MessagingLocalDataSourceImpl(sharedPreferences: sl()),
+  );
+  sl.registerLazySingleton<MessagingRepository>(
+    () => MessagingRepositoryImpl(
+      remoteDataSource: sl(),
+      localDataSource: sl(),
+    ),
+  );
+  sl.registerLazySingleton(
+    () => GetChannelsUseCase(repository: sl()),
+  );
+  sl.registerLazySingleton(
+    () => SendMessageUseCase(repository: sl()),
+  );
+  sl.registerLazySingleton(
+    () => MarkChannelReadUseCase(repository: sl()),
+  );
+  sl.registerFactory(
+    () => MessagingCubit(
+      getChannelsUseCase: sl(),
+      sendMessageUseCase: sl(),
+      markChannelReadUseCase: sl(),
     ),
   );
 }
