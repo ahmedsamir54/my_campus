@@ -10,4 +10,5 @@ class StorageKeys {
   static const String messagingSentMessages = 'messaging_sent_messages_json';
   static const String messagingReadChannelIds = 'messaging_read_channel_ids';
   static const String submittedAssignmentIds = 'submitted_assignment_ids';
+  static const String registeredEventIds = 'registered_event_ids';
 }

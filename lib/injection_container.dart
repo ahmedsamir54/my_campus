@@ -92,6 +92,15 @@ import 'features/assignments/domain/usecases/get_assignments_usecase.dart';
 import 'features/assignments/domain/usecases/submit_assignment_usecase.dart';
 import 'features/assignments/presentation/cubit/assignments_cubit.dart';
 
+// Events feature
+import 'features/events/data/datasources/events_local_data_source.dart';
+import 'features/events/data/datasources/events_remote_data_source.dart';
+import 'features/events/data/repositories/events_repository_impl.dart';
+import 'features/events/domain/repositories/events_repository.dart';
+import 'features/events/domain/usecases/get_events_usecase.dart';
+import 'features/events/domain/usecases/toggle_event_registration_usecase.dart';
+import 'features/events/presentation/cubit/events_cubit.dart';
+
 final sl = GetIt.instance;
 
 Future<void> initDependencies() async {
@@ -358,6 +367,32 @@ Future<void> initDependencies() async {
     () => AssignmentsCubit(
       getAssignmentsUseCase: sl(),
       submitAssignmentUseCase: sl(),
+    ),
+  );
+
+  //! Feature: Events
+  sl.registerLazySingleton<EventsRemoteDataSource>(
+    () => EventsRemoteDataSourceImpl(),
+  );
+  sl.registerLazySingleton<EventsLocalDataSource>(
+    () => EventsLocalDataSourceImpl(sharedPreferences: sl()),
+  );
+  sl.registerLazySingleton<EventsRepository>(
+    () => EventsRepositoryImpl(
+      remoteDataSource: sl(),
+      localDataSource: sl(),
+    ),
+  );
+  sl.registerLazySingleton(
+    () => GetEventsUseCase(repository: sl()),
+  );
+  sl.registerLazySingleton(
+    () => ToggleEventRegistrationUseCase(repository: sl()),
+  );
+  sl.registerFactory(
+    () => EventsCubit(
+      getEventsUseCase: sl(),
+      toggleEventRegistrationUseCase: sl(),
     ),
   );
 }
