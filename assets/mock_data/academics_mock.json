@@ -1,0 +1,24 @@
+{
+  "cgpa": 3.82,
+  "maxGpa": 4.0,
+  "earnedCredits": 96,
+  "totalCredits": 136,
+  "currentTermCredits": 18,
+  "academicStanding": "Dean's List • First Honors",
+  "semesters": [
+    { "label": "S1", "term": "Fall 2023", "gpa": 3.55, "credits": 15 },
+    { "label": "S2", "term": "Spring 2024", "gpa": 3.72, "credits": 16 },
+    { "label": "S3", "term": "Fall 2024", "gpa": 3.80, "credits": 16 },
+    { "label": "S4", "term": "Spring 2025", "gpa": 3.88, "credits": 17 },
+    { "label": "S5", "term": "Fall 2025", "gpa": 3.94, "credits": 16 },
+    { "label": "S6", "term": "Spring 2026", "gpa": 3.96, "credits": 16 }
+  ],
+  "courses": [
+    { "code": "CS301", "title": "Computer Networks", "credits": 3, "grade": "A", "points": 4.0 },
+    { "code": "AI210", "title": "Machine Learning Foundations", "credits": 3, "grade": "A-", "points": 3.7 },
+    { "code": "SE305", "title": "Software Architecture", "credits": 3, "grade": "A", "points": 4.0 },
+    { "code": "DB204", "title": "Database Systems", "credits": 3, "grade": "B+", "points": 3.3 },
+    { "code": "CS411", "title": "Operating Systems Lab", "credits": 3, "grade": "A", "points": 4.0 },
+    { "code": "MA302", "title": "Probability & Statistics", "credits": 3, "grade": "A", "points": 4.0 }
+  ]
+}

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../features/academics/presentation/cubit/academics_cubit.dart';
+import '../../features/academics/presentation/pages/academics_page.dart';
 import '../../features/assignments/presentation/cubit/assignments_cubit.dart';
 import '../../features/assignments/presentation/pages/assignments_page.dart';
 import '../../features/attendance/presentation/cubit/attendance_cubit.dart';
@@ -78,6 +80,14 @@ class AppRoutes {
               ),
             ],
             child: const MainNavigationShell(),
+          ),
+          settings: settings,
+        );
+      case academics:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => sl<AcademicsCubit>()..loadAcademics(),
+            child: const AcademicsPage(),
           ),
           settings: settings,
         );

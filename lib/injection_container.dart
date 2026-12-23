@@ -108,6 +108,13 @@ import 'features/services/domain/repositories/services_repository.dart';
 import 'features/services/domain/usecases/get_services_usecase.dart';
 import 'features/services/presentation/cubit/services_cubit.dart';
 
+// Academics feature
+import 'features/academics/data/datasources/academics_remote_data_source.dart';
+import 'features/academics/data/repositories/academics_repository_impl.dart';
+import 'features/academics/domain/repositories/academics_repository.dart';
+import 'features/academics/domain/usecases/get_academics_data_usecase.dart';
+import 'features/academics/presentation/cubit/academics_cubit.dart';
+
 final sl = GetIt.instance;
 
 Future<void> initDependencies() async {
@@ -415,6 +422,20 @@ Future<void> initDependencies() async {
   );
   sl.registerFactory(
     () => ServicesCubit(getServicesUseCase: sl()),
+  );
+
+  //! Feature: Academics
+  sl.registerLazySingleton<AcademicsRemoteDataSource>(
+    () => AcademicsRemoteDataSourceImpl(),
+  );
+  sl.registerLazySingleton<AcademicsRepository>(
+    () => AcademicsRepositoryImpl(remoteDataSource: sl()),
+  );
+  sl.registerLazySingleton(
+    () => GetAcademicsDataUseCase(repository: sl()),
+  );
+  sl.registerFactory(
+    () => AcademicsCubit(getAcademicsDataUseCase: sl()),
   );
 }
 
