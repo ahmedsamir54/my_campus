@@ -7,6 +7,8 @@ import '../../features/attendance/presentation/pages/attendance_page.dart';
 import '../../features/auth/presentation/cubit/auth_cubit.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/dashboard/presentation/cubit/dashboard_cubit.dart';
+import '../../features/events/presentation/cubit/events_cubit.dart';
+import '../../features/events/presentation/pages/events_page.dart';
 import '../../features/messaging/presentation/cubit/messaging_cubit.dart';
 import '../../features/messaging/presentation/pages/messaging_page.dart';
 import '../../features/navigation/presentation/pages/main_navigation_shell.dart';
@@ -82,6 +84,14 @@ class AppRoutes {
           builder: (_) => BlocProvider(
             create: (_) => sl<AssignmentsCubit>()..loadAssignments(),
             child: const AssignmentsPage(),
+          ),
+          settings: settings,
+        );
+      case events:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => sl<EventsCubit>()..loadEvents(),
+            child: const EventsPage(),
           ),
           settings: settings,
         );
