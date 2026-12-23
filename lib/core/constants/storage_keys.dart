@@ -6,4 +6,5 @@ class StorageKeys {
   static const String authUserJson = 'auth_session_user_json_key';
   static const String authRememberMe = 'auth_remember_me_key';
   static const String userThemeMode = 'user_theme_mode';
+  static const String readNoticeIds = 'read_notice_ids';
 }

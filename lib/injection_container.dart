@@ -64,6 +64,15 @@ import 'features/splash/data/repositories/splash_repository_impl.dart';
 import 'features/splash/domain/repositories/splash_repository.dart';
 import 'features/splash/domain/usecases/resolve_initial_route_usecase.dart';
 
+// Notices feature
+import 'features/notices/data/datasources/notices_local_data_source.dart';
+import 'features/notices/data/datasources/notices_remote_data_source.dart';
+import 'features/notices/data/repositories/notices_repository_impl.dart';
+import 'features/notices/domain/repositories/notices_repository.dart';
+import 'features/notices/domain/usecases/get_notices_usecase.dart';
+import 'features/notices/domain/usecases/mark_notice_read_usecase.dart';
+import 'features/notices/presentation/cubit/notices_cubit.dart';
+
 final sl = GetIt.instance;
 
 Future<void> initDependencies() async {
@@ -249,6 +258,32 @@ Future<void> initDependencies() async {
   );
   sl.registerLazySingleton(
     () => ResolveInitialRouteUseCase(repository: sl()),
+  );
+
+  //! Feature: Notices
+  sl.registerLazySingleton<NoticesRemoteDataSource>(
+    () => NoticesRemoteDataSourceImpl(),
+  );
+  sl.registerLazySingleton<NoticesLocalDataSource>(
+    () => NoticesLocalDataSourceImpl(sharedPreferences: sl()),
+  );
+  sl.registerLazySingleton<NoticesRepository>(
+    () => NoticesRepositoryImpl(
+      remoteDataSource: sl(),
+      localDataSource: sl(),
+    ),
+  );
+  sl.registerLazySingleton(
+    () => GetNoticesUseCase(repository: sl()),
+  );
+  sl.registerLazySingleton(
+    () => MarkNoticeReadUseCase(repository: sl()),
+  );
+  sl.registerFactory(
+    () => NoticesCubit(
+      getNoticesUseCase: sl(),
+      markNoticeReadUseCase: sl(),
+    ),
   );
 }
 

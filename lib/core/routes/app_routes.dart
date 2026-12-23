@@ -6,6 +6,8 @@ import '../../features/auth/presentation/cubit/auth_cubit.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/dashboard/presentation/cubit/dashboard_cubit.dart';
 import '../../features/navigation/presentation/pages/main_navigation_shell.dart';
+import '../../features/notices/presentation/cubit/notices_cubit.dart';
+import '../../features/notices/presentation/pages/notices_page.dart';
 import '../../features/onboarding/presentation/cubit/onboarding_cubit.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
 import '../../features/profile/presentation/cubit/profile_cubit.dart';
@@ -58,6 +60,9 @@ class AppRoutes {
                 create: (_) => sl<RoutineCubit>()..loadWeeklyRoutine(),
               ),
               BlocProvider(
+                create: (_) => sl<NoticesCubit>()..loadNotices(),
+              ),
+              BlocProvider(
                 create: (_) => sl<ProfileCubit>()..loadProfile(),
               ),
             ],
@@ -70,6 +75,14 @@ class AppRoutes {
           builder: (_) => BlocProvider(
             create: (_) => sl<AttendanceCubit>()..loadAttendance(),
             child: const AttendancePage(),
+          ),
+          settings: settings,
+        );
+      case notices:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => sl<NoticesCubit>()..loadNotices(),
+            child: const NoticesPage(),
           ),
           settings: settings,
         );
