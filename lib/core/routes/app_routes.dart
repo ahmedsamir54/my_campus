@@ -19,6 +19,8 @@ import '../../features/onboarding/presentation/pages/onboarding_page.dart';
 import '../../features/profile/presentation/cubit/profile_cubit.dart';
 import '../../features/profile/presentation/pages/profile_page.dart';
 import '../../features/routine/presentation/cubit/routine_cubit.dart';
+import '../../features/services/presentation/cubit/services_cubit.dart';
+import '../../features/services/presentation/pages/services_page.dart';
 import '../../injection_container.dart';
 
 class AppRoutes {
@@ -92,6 +94,14 @@ class AppRoutes {
           builder: (_) => BlocProvider(
             create: (_) => sl<EventsCubit>()..loadEvents(),
             child: const EventsPage(),
+          ),
+          settings: settings,
+        );
+      case services:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => sl<ServicesCubit>()..loadServices(),
+            child: const ServicesPage(),
           ),
           settings: settings,
         );

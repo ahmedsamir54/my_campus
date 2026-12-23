@@ -1,0 +1,70 @@
+{
+  "services": [
+    {
+      "id": "srv_001",
+      "name": "Central Library & Study Pods",
+      "category": "Academic",
+      "location": "Building A • Floors 1–4",
+      "hours": "8:00 AM - 11:00 PM",
+      "status": "Open",
+      "contact": "library@softtaqwa.edu",
+      "description": "Book borrowing, thesis archive, quiet study wings, and reservable group study pods.",
+      "iconCode": "library"
+    },
+    {
+      "id": "srv_002",
+      "name": "Registrar & Transcript Office",
+      "category": "Admin",
+      "location": "Admin Block • Counter 2",
+      "hours": "9:00 AM - 3:00 PM",
+      "status": "Open",
+      "contact": "registrar@softtaqwa.edu",
+      "description": "Official enrollment letters, sealed transcripts, course add/drop petitions, and hall tickets.",
+      "iconCode": "admin"
+    },
+    {
+      "id": "srv_003",
+      "name": "IT Helpdesk & Eduroam Wi-Fi",
+      "category": "Tech",
+      "location": "Building C • Room 105",
+      "hours": "8:30 AM - 5:00 PM",
+      "status": "Open",
+      "contact": "it-support@softtaqwa.edu",
+      "description": "Password resets, SSO portal issues, Eduroam configuration, and lab software licenses.",
+      "iconCode": "tech"
+    },
+    {
+      "id": "srv_004",
+      "name": "Student Health Clinic",
+      "category": "Wellness",
+      "location": "Campus Gate 2 • West Wing",
+      "hours": "24/7 Emergency • 9 AM - 4 PM Clinic",
+      "status": "Open",
+      "contact": "clinic@softtaqwa.edu",
+      "description": "First aid, general consultations, medical excuse verification, and counseling referrals.",
+      "iconCode": "health"
+    },
+    {
+      "id": "srv_005",
+      "name": "Shuttle Bus & Transit",
+      "category": "Transport",
+      "location": "Main Gate & North Stop",
+      "hours": "7:00 AM - 9:30 PM",
+      "status": "Active",
+      "contact": "transit@softtaqwa.edu",
+      "description": "Free campus loop shuttles every 15 minutes connecting dorms, labs, and the metro station.",
+      "iconCode": "transport"
+    },
+    {
+      "id": "srv_006",
+      "name": "Financial Aid & Tuition Desk",
+      "category": "Admin",
+      "location": "Admin Block • Floor 2",
+      "hours": "9:00 AM - 2:30 PM",
+      "status": "Closed",
+      "contact": "finance@softtaqwa.edu",
+      "description": "Scholarship renewals, installment plans, clearance stamps, and payment receipts.",
+      "iconCode": "finance"
+    }
+  ]
+}

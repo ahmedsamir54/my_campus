@@ -101,6 +101,13 @@ import 'features/events/domain/usecases/get_events_usecase.dart';
 import 'features/events/domain/usecases/toggle_event_registration_usecase.dart';
 import 'features/events/presentation/cubit/events_cubit.dart';
 
+// Services feature
+import 'features/services/data/datasources/services_remote_data_source.dart';
+import 'features/services/data/repositories/services_repository_impl.dart';
+import 'features/services/domain/repositories/services_repository.dart';
+import 'features/services/domain/usecases/get_services_usecase.dart';
+import 'features/services/presentation/cubit/services_cubit.dart';
+
 final sl = GetIt.instance;
 
 Future<void> initDependencies() async {
@@ -394,6 +401,20 @@ Future<void> initDependencies() async {
       getEventsUseCase: sl(),
       toggleEventRegistrationUseCase: sl(),
     ),
+  );
+
+  //! Feature: Services
+  sl.registerLazySingleton<ServicesRemoteDataSource>(
+    () => ServicesRemoteDataSourceImpl(),
+  );
+  sl.registerLazySingleton<ServicesRepository>(
+    () => ServicesRepositoryImpl(remoteDataSource: sl()),
+  );
+  sl.registerLazySingleton(
+    () => GetServicesUseCase(repository: sl()),
+  );
+  sl.registerFactory(
+    () => ServicesCubit(getServicesUseCase: sl()),
   );
 }
 
