@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:my_campus/core/constants/app_colors.dart';
-import 'package:my_campus/core/constants/app_typography.dart';
 import 'package:my_campus/core/routes/app_routes.dart';
 import 'package:my_campus/core/widgets/custom_app_bar.dart';
 import 'package:my_campus/core/widgets/custom_bottom_nav.dart';
 import '../../../dashboard/presentation/pages/dashboard_page.dart';
+import '../../../messaging/presentation/pages/messaging_page.dart';
 import '../../../notices/presentation/pages/notices_page.dart';
 import '../../../profile/presentation/pages/profile_page.dart';
 import '../../../routine/presentation/pages/routine_page.dart';
@@ -47,6 +47,8 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
             Navigator.pushNamed(context, AppRoutes.attendance);
           } else if (route == AppRoutes.notices) {
             _onTabSelected(2);
+          } else if (route == AppRoutes.messaging) {
+            _onTabSelected(3);
           } else {
             _showUnderConstructionSnackbar(route);
           }
@@ -57,11 +59,7 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
       // Tab 2: Notices
       const NoticesPage(),
       // Tab 3: Messages
-      _buildTabPlaceholder(
-        title: 'Academic Messaging',
-        subtitle: 'Faculty channels, live office hours and study groups',
-        icon: Icons.chat_bubble_rounded,
-      ),
+      const MessagingPage(),
       // Tab 4: Profile
       const ProfilePage(),
     ];
@@ -126,44 +124,6 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
       default:
         return null;
     }
-  }
-
-  Widget _buildTabPlaceholder({
-    required String title,
-    required String subtitle,
-    required IconData icon,
-  }) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(28.0),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              width: 64,
-              height: 64,
-              decoration: const BoxDecoration(
-                color: AppColors.primaryLight,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(icon, color: AppColors.primary, size: 32),
-            ),
-            const SizedBox(height: 16),
-            Text(
-              title,
-              style: AppTypography.heading3.copyWith(fontSize: 18),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              subtitle,
-              style: AppTypography.bodyMedium,
-              textAlign: TextAlign.center,
-            ),
-          ],
-        ),
-      ),
-    );
   }
 
   void _showUnderConstructionSnackbar(String route) {
