@@ -5,6 +5,7 @@ import 'package:my_campus/core/routes/app_routes.dart';
 import 'package:my_campus/core/widgets/custom_app_bar.dart';
 import 'package:my_campus/core/widgets/custom_bottom_nav.dart';
 import '../../../dashboard/presentation/pages/dashboard_page.dart';
+import '../../../notices/presentation/pages/notices_page.dart';
 import '../../../profile/presentation/pages/profile_page.dart';
 import '../../../routine/presentation/pages/routine_page.dart';
 
@@ -44,6 +45,8 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
         onNavigateRoute: (route) {
           if (route == AppRoutes.attendance) {
             Navigator.pushNamed(context, AppRoutes.attendance);
+          } else if (route == AppRoutes.notices) {
+            _onTabSelected(2);
           } else {
             _showUnderConstructionSnackbar(route);
           }
@@ -52,11 +55,7 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
       // Tab 1: Classes (Routine)
       const RoutinePage(),
       // Tab 2: Notices
-      _buildTabPlaceholder(
-        title: 'Campus Notices & Circulars',
-        subtitle: 'Official circulars, examinations and sports feeds',
-        icon: Icons.article_rounded,
-      ),
+      const NoticesPage(),
       // Tab 3: Messages
       _buildTabPlaceholder(
         title: 'Academic Messaging',

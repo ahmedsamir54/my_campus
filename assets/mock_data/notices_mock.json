@@ -1,0 +1,76 @@
+{
+  "notices": [
+    {
+      "id": "ntc_001",
+      "title": "Midterm Examination Schedule — Fall 2026",
+      "summary": "Official room allocations and seating instructions for all Computer Science & AI midterm exams starting October 18.",
+      "body": "The Office of the Registrar has published the finalized Fall 2026 midterm examination timetable. Students must arrive at their assigned hall at least 20 minutes before the exam start time with a valid Digital Student ID Pass (QR/barcode verified). Electronic devices other than approved calculators are strictly prohibited inside exam halls.",
+      "category": "Exams",
+      "publishedAt": "Oct 12, 2026",
+      "sender": "Office of the Registrar",
+      "isUrgent": true,
+      "isRead": false,
+      "attachmentName": "Fall2026_Midterm_Schedule.pdf",
+      "attachmentSize": "1.2 MB"
+    },
+    {
+      "id": "ntc_002",
+      "title": "Annual AI & Robotics Hackathon Registration",
+      "summary": "Team submissions close this Friday. Top three teams receive research lab funding and mentorship.",
+      "body": "SoftTaqwa University invites all undergraduate and graduate students to participate in the 2026 AI & Robotics Hackathon. Teams of 2 to 4 students may register via the Campus Events portal. Tracks include Campus Automation, Computer Vision, and Embedded Robotics.",
+      "category": "Events",
+      "publishedAt": "Oct 11, 2026",
+      "sender": "Innovation & Tech Club",
+      "isUrgent": false,
+      "isRead": false,
+      "attachmentName": "Hackathon_2026_Rules.pdf",
+      "attachmentSize": "640 KB"
+    },
+    {
+      "id": "ntc_003",
+      "title": "Extended Library Hours During Exam Period",
+      "summary": "Central Library and Engineering Reading Room will stay open until 11:00 PM from Oct 14 to Oct 30.",
+      "body": "To support students preparing for midterms, the Central Library and quiet study wings will extend operating hours from 8:00 AM to 11:00 PM daily, including weekends. Group study pods can be reserved up to 48 hours in advance using your Student ID.",
+      "category": "Academic",
+      "publishedAt": "Oct 10, 2026",
+      "sender": "University Library Services",
+      "isUrgent": false,
+      "isRead": true
+    },
+    {
+      "id": "ntc_004",
+      "title": "Campus Network Maintenance Notice",
+      "summary": "Scheduled Wi-Fi upgrade in Buildings B and C on Saturday from 2:00 AM to 5:00 AM.",
+      "body": "IT Infrastructure will perform core switch firmware upgrades across Buildings B and C this Saturday early morning. Expect intermittent Eduroam and portal outages during the maintenance window. Offline Digital ID passes will continue to work normally at turnstiles.",
+      "category": "Campus",
+      "publishedAt": "Oct 09, 2026",
+      "sender": "IT Infrastructure Unit",
+      "isUrgent": false,
+      "isRead": true
+    },
+    {
+      "id": "ntc_005",
+      "title": "Minimum 75% Attendance Reminder",
+      "summary": "Students below the 75% attendance threshold must submit medical excuses before October 22.",
+      "body": "Per Academic Regulation 4.2, a minimum attendance rate of 75% per course is required for midterm and final exam hall-ticket eligibility. If you have documented medical or emergency absences, upload the supporting certificate through Academic Affairs before the deadline.",
+      "category": "Exams",
+      "publishedAt": "Oct 08, 2026",
+      "sender": "Academic Affairs Deanery",
+      "isUrgent": true,
+      "isRead": false,
+      "attachmentName": "Attendance_Appeal_Form.pdf",
+      "attachmentSize": "320 KB"
+    },
+    {
+      "id": "ntc_006",
+      "title": "Inter-Faculty Football Tournament Tryouts",
+      "summary": "Open tryouts for the Computer Science & AI squad take place next Tuesday at the Main Pitch.",
+      "body": "The Athletics Department announces open tryouts for the Fall Inter-Faculty Football Championship. Bring athletic gear and your student ID to the Main Pitch at 4:30 PM. Selected players will receive team jerseys and training schedules.",
+      "category": "Sports",
+      "publishedAt": "Oct 06, 2026",
+      "sender": "Athletics & Sports Department",
+      "isUrgent": false,
+      "isRead": true
+    }
+  ]
+}
