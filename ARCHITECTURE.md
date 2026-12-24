@@ -92,12 +92,12 @@ lib/
     ├── routine/                      # [Implemented] 5-day selector, live lecture card, upcoming timeline
     ├── attendance/                   # [Implemented] Circular gauge, AttendanceCalculator domain service, simulator
     ├── profile/                      # [Implemented] PVC Digital ID, QR/Code-128, avatar fallback, settings, logout
-    ├── academics/                    # [Planned] Empty scaffold (.gitkeep)
-    ├── assignments/                  # [Planned] Empty scaffold (.gitkeep)
-    ├── events/                       # [Planned] Empty scaffold (.gitkeep)
-    ├── messaging/                    # [Planned] Empty scaffold (.gitkeep)
-    ├── notices/                      # [Planned] Empty scaffold (.gitkeep)
-    └── services/                     # [Planned] Empty scaffold (.gitkeep)
+    ├── notices/                      # [Implemented] Category filter, unread badge, persisted read state
+    ├── messaging/                    # [Implemented] Channels, thread sheet, persisted message composer
+    ├── assignments/                  # [Implemented] Counters, status filter, persisted submission
+    ├── events/                       # [Implemented] RSVP toggle & QR digital entry pass
+    ├── services/                     # [Implemented] Campus directory & open/closed status badges
+    └── academics/                    # [Implemented] CGPA card, CustomPaint trend chart, GpaCalculator slider
 ```
 
 ---
@@ -128,16 +128,12 @@ lib/
 
 | Package | Status | Purpose |
 | :--- | :--- | :--- |
-| **`flutter_bloc`** | Active (`8.1.6`) | Cubit state management |
-| **`get_it`** | Active (`7.7.0`) | Service locator for DI |
+| **`flutter_bloc`** | Active (`9.1.4`) | Cubit state management |
+| **`get_it`** | Active (`9.3.0`) | Service locator for DI |
 | **`dartz`** | Active (`0.10.1`) | `Either<Failure, T>` error handling |
-| **`equatable`** | Active (`2.1.0`) | Value equality for entities, failures, and states |
-| **`shared_preferences`** | Active (`2.5.5`) | Theme, onboarding, and session persistence |
+| **`equatable`** | Active (`3.0.0`) | Value equality for entities, failures, and states |
+| **`shared_preferences`** | Active (`2.5.6`) | Theme, onboarding, session, and feature persistence |
 | **`percent_indicator`** | Active (`4.2.4`) | Circular attendance gauge and progress bars |
-| **`qr_flutter`** | Active (`4.1.0`) | QR code rendering on Digital Student ID |
-| **`barcode_widget`** | Active (`2.0.4`) | Code-128 barcode rendering on Digital Student ID |
-| **`google_fonts`** | Config only (`6.3.3`) | Used solely to set `allowRuntimeFetching = false` (fonts are bundled in `assets/fonts/Inter-Variable.ttf`) |
-| **`fl_chart`** | Unused (`0.70.2`) | Reserved for planned `academics` CGPA chart |
-| **`intl`** | Unused (`0.19.0`) | Reserved for future date/time formatting |
-| **`flutter_svg`** | Unused (`2.3.0`) | Reserved for future SVG assets |
-| **`cupertino_icons`** | Unused (`1.0.9`) | Template default |
+| **`qr_flutter`** | Active (`4.1.0`) | QR code rendering on Digital Student ID & Event passes |
+| **`barcode_widget`** | Active (`2.0.5`) | Code-128 barcode rendering on Digital Student ID |
+| **`google_fonts`** | Config only (`9.0.0`) | Used solely to set `allowRuntimeFetching = false` (fonts are bundled in `assets/fonts/Inter-Variable.ttf`) |

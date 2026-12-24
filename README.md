@@ -5,7 +5,7 @@
 [![Flutter](https://img.shields.io/badge/Flutter-3.50.1-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-3.14.0-0175C2?logo=dart&logoColor=white)](https://dart.dev)
 [![Architecture](https://img.shields.io/badge/Architecture-Clean%20%2B%20BLoC%20%2F%20Cubit-00A651?logo=blueprint&logoColor=white)](ARCHITECTURE.md)
-[![Tests](https://img.shields.io/badge/Tests-29%2F29%20Passed-10B981?logo=checkmarx&logoColor=white)](test/)
+[![Tests](https://img.shields.io/badge/Tests-39%2F39%20Passed-10B981?logo=checkmarx&logoColor=white)](test/)
 [![Theme](https://img.shields.io/badge/Theme-Light%20%26%20Dark%20Mode-131D28)](lib/core/theme/)
 
 > **MyCampus** is a mobile campus portal for **SoftTaqwa University**, engineered with **Clean Architecture**, **BLoC/Cubit**, and an offline-first mock data layer.
@@ -43,7 +43,7 @@ The app ships with mock JSON data under `assets/mock_data/` and local `shared_pr
 
 ## ⚡ Core Features & Implementation Status
 
-### Implemented
+### Implemented (All 14 Modules)
 1. **Unified Splash & Lifecycle Router (`splash`):**
    - Native splash configured via `flutter_native_splash` with `ResolveInitialRouteUseCase` routing to Onboarding, Login, or Dashboard.
 2. **One-Time Onboarding (`onboarding`):**
@@ -60,14 +60,18 @@ The app ships with mock JSON data under `assets/mock_data/` and local `shared_pr
 7. **Digital PVC Student ID Card (`profile`):**
    - Card render with QR code (`qr_flutter`), Code-128 barcode (`barcode_widget`), safe icon fallback when no student avatar image is present, academic metrics, settings toggles, and logout confirmation.
    - *(Note: NFC tap pass and hardware biometrics are simulated UI.)*
-
-### Planned (Roadmap Modules — Empty Scaffolds)
-- `academics` (CGPA trend chart & predictive grade slider)
-- `assignments` (deliverables & submission states)
-- `events` (campus events & digital tickets)
-- `messaging` (faculty channels & live office hours)
-- `notices` (circulars feed & PDF downloads)
-- `services` (campus services directory)
+8. **Campus Notices & Circulars (`notices`, Tab 2):**
+   - Category filtering, unread badge, detail sheet with simulated PDF download, and persisted read state.
+9. **Academic Messaging (`messaging`, Tab 3):**
+   - Channels across `Courses`, `Faculty`, and `Groups`, online dots, unread counters, and thread bottom sheet with persisted simulated message sending.
+10. **Assignments (`assignments`):**
+    - Summary counters (`Pending`, `Submitted`, `Overdue`), status filter chips, and detail sheet with persisted simulated submission.
+11. **Campus Events (`events`):**
+    - Category/registered filtering, persisted RSVP toggle, and QR digital entry pass (`qr_flutter`).
+12. **Campus Services (`services`):**
+    - Searchable/filterable campus directory with open/closed status badges and contact/hours sheet.
+13. **Academics & Results (`academics`):**
+    - CGPA hero card with credit progress bar, custom-painted semester progression trend chart, interactive target-semester GPA predictor slider (`GpaCalculator`), and course grades list.
 
 ---
 
@@ -112,8 +116,8 @@ flutter run
 ## 🧪 Testing & Verification
 
 Latest verified checks:
-- **`flutter analyze`:** `0` errors, `0` warnings *(39 `info` notices for `package:flutter/material.dart` deprecation on Flutter 3.50.1).*
-- **`flutter test`:** **`29 / 29` passed.**
+- **`flutter analyze`:** `0` errors, `0` warnings *(45 `info` notices for `package:flutter/material.dart` deprecation on Flutter 3.50.1).*
+- **`flutter test`:** **`39 / 39` passed.**
 - **`flutter build apk --debug`:** **`√ Built build\app\outputs\flutter-apk\app-debug.apk`.**
 
 Test suites:
