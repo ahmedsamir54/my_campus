@@ -44,7 +44,9 @@ import 'features/auth/data/datasources/auth_remote_data_source.dart';
 import 'features/auth/data/repositories/auth_repository_impl.dart';
 import 'features/auth/domain/repositories/auth_repository.dart';
 import 'features/auth/domain/usecases/biometric_login_usecase.dart';
+import 'features/auth/domain/usecases/get_current_user_usecase.dart';
 import 'features/auth/domain/usecases/login_with_credentials_usecase.dart';
+import 'features/auth/domain/usecases/logout_usecase.dart';
 import 'features/auth/presentation/cubit/auth_cubit.dart';
 
 // Onboarding feature
@@ -61,6 +63,57 @@ import 'features/splash/data/datasources/splash_local_data_source.dart';
 import 'features/splash/data/repositories/splash_repository_impl.dart';
 import 'features/splash/domain/repositories/splash_repository.dart';
 import 'features/splash/domain/usecases/resolve_initial_route_usecase.dart';
+
+// Notices feature
+import 'features/notices/data/datasources/notices_local_data_source.dart';
+import 'features/notices/data/datasources/notices_remote_data_source.dart';
+import 'features/notices/data/repositories/notices_repository_impl.dart';
+import 'features/notices/domain/repositories/notices_repository.dart';
+import 'features/notices/domain/usecases/get_notices_usecase.dart';
+import 'features/notices/domain/usecases/mark_notice_read_usecase.dart';
+import 'features/notices/presentation/cubit/notices_cubit.dart';
+
+// Messaging feature
+import 'features/messaging/data/datasources/messaging_local_data_source.dart';
+import 'features/messaging/data/datasources/messaging_remote_data_source.dart';
+import 'features/messaging/data/repositories/messaging_repository_impl.dart';
+import 'features/messaging/domain/repositories/messaging_repository.dart';
+import 'features/messaging/domain/usecases/get_channels_usecase.dart';
+import 'features/messaging/domain/usecases/mark_channel_read_usecase.dart';
+import 'features/messaging/domain/usecases/send_message_usecase.dart';
+import 'features/messaging/presentation/cubit/messaging_cubit.dart';
+
+// Assignments feature
+import 'features/assignments/data/datasources/assignments_local_data_source.dart';
+import 'features/assignments/data/datasources/assignments_remote_data_source.dart';
+import 'features/assignments/data/repositories/assignments_repository_impl.dart';
+import 'features/assignments/domain/repositories/assignments_repository.dart';
+import 'features/assignments/domain/usecases/get_assignments_usecase.dart';
+import 'features/assignments/domain/usecases/submit_assignment_usecase.dart';
+import 'features/assignments/presentation/cubit/assignments_cubit.dart';
+
+// Events feature
+import 'features/events/data/datasources/events_local_data_source.dart';
+import 'features/events/data/datasources/events_remote_data_source.dart';
+import 'features/events/data/repositories/events_repository_impl.dart';
+import 'features/events/domain/repositories/events_repository.dart';
+import 'features/events/domain/usecases/get_events_usecase.dart';
+import 'features/events/domain/usecases/toggle_event_registration_usecase.dart';
+import 'features/events/presentation/cubit/events_cubit.dart';
+
+// Services feature
+import 'features/services/data/datasources/services_remote_data_source.dart';
+import 'features/services/data/repositories/services_repository_impl.dart';
+import 'features/services/domain/repositories/services_repository.dart';
+import 'features/services/domain/usecases/get_services_usecase.dart';
+import 'features/services/presentation/cubit/services_cubit.dart';
+
+// Academics feature
+import 'features/academics/data/datasources/academics_remote_data_source.dart';
+import 'features/academics/data/repositories/academics_repository_impl.dart';
+import 'features/academics/domain/repositories/academics_repository.dart';
+import 'features/academics/domain/usecases/get_academics_data_usecase.dart';
+import 'features/academics/presentation/cubit/academics_cubit.dart';
 
 final sl = GetIt.instance;
 
@@ -177,6 +230,7 @@ Future<void> initDependencies() async {
       getStudentProfileUseCase: sl(),
       toggleBiometricsUseCase: sl(),
       toggleNotificationsUseCase: sl(),
+      logoutUseCase: sl(),
     ),
   );
 
@@ -199,11 +253,18 @@ Future<void> initDependencies() async {
   sl.registerLazySingleton(
     () => BiometricLoginUseCase(repository: sl()),
   );
+  sl.registerLazySingleton(
+    () => GetCurrentUserUseCase(repository: sl()),
+  );
+  sl.registerLazySingleton(
+    () => LogoutUseCase(repository: sl()),
+  );
   sl.registerFactory(
     () => AuthCubit(
       loginWithCredentialsUseCase: sl(),
       biometricLoginUseCase: sl(),
-      authRepository: sl(),
+      getCurrentUserUseCase: sl(),
+      logoutUseCase: sl(),
     ),
   );
 
@@ -239,6 +300,142 @@ Future<void> initDependencies() async {
   );
   sl.registerLazySingleton(
     () => ResolveInitialRouteUseCase(repository: sl()),
+  );
+
+  //! Feature: Notices
+  sl.registerLazySingleton<NoticesRemoteDataSource>(
+    () => NoticesRemoteDataSourceImpl(),
+  );
+  sl.registerLazySingleton<NoticesLocalDataSource>(
+    () => NoticesLocalDataSourceImpl(sharedPreferences: sl()),
+  );
+  sl.registerLazySingleton<NoticesRepository>(
+    () => NoticesRepositoryImpl(
+      remoteDataSource: sl(),
+      localDataSource: sl(),
+    ),
+  );
+  sl.registerLazySingleton(
+    () => GetNoticesUseCase(repository: sl()),
+  );
+  sl.registerLazySingleton(
+    () => MarkNoticeReadUseCase(repository: sl()),
+  );
+  sl.registerFactory(
+    () => NoticesCubit(
+      getNoticesUseCase: sl(),
+      markNoticeReadUseCase: sl(),
+    ),
+  );
+
+  //! Feature: Messaging
+  sl.registerLazySingleton<MessagingRemoteDataSource>(
+    () => MessagingRemoteDataSourceImpl(),
+  );
+  sl.registerLazySingleton<MessagingLocalDataSource>(
+    () => MessagingLocalDataSourceImpl(sharedPreferences: sl()),
+  );
+  sl.registerLazySingleton<MessagingRepository>(
+    () => MessagingRepositoryImpl(
+      remoteDataSource: sl(),
+      localDataSource: sl(),
+    ),
+  );
+  sl.registerLazySingleton(
+    () => GetChannelsUseCase(repository: sl()),
+  );
+  sl.registerLazySingleton(
+    () => SendMessageUseCase(repository: sl()),
+  );
+  sl.registerLazySingleton(
+    () => MarkChannelReadUseCase(repository: sl()),
+  );
+  sl.registerFactory(
+    () => MessagingCubit(
+      getChannelsUseCase: sl(),
+      sendMessageUseCase: sl(),
+      markChannelReadUseCase: sl(),
+    ),
+  );
+
+  //! Feature: Assignments
+  sl.registerLazySingleton<AssignmentsRemoteDataSource>(
+    () => AssignmentsRemoteDataSourceImpl(),
+  );
+  sl.registerLazySingleton<AssignmentsLocalDataSource>(
+    () => AssignmentsLocalDataSourceImpl(sharedPreferences: sl()),
+  );
+  sl.registerLazySingleton<AssignmentsRepository>(
+    () => AssignmentsRepositoryImpl(
+      remoteDataSource: sl(),
+      localDataSource: sl(),
+    ),
+  );
+  sl.registerLazySingleton(
+    () => GetAssignmentsUseCase(repository: sl()),
+  );
+  sl.registerLazySingleton(
+    () => SubmitAssignmentUseCase(repository: sl()),
+  );
+  sl.registerFactory(
+    () => AssignmentsCubit(
+      getAssignmentsUseCase: sl(),
+      submitAssignmentUseCase: sl(),
+    ),
+  );
+
+  //! Feature: Events
+  sl.registerLazySingleton<EventsRemoteDataSource>(
+    () => EventsRemoteDataSourceImpl(),
+  );
+  sl.registerLazySingleton<EventsLocalDataSource>(
+    () => EventsLocalDataSourceImpl(sharedPreferences: sl()),
+  );
+  sl.registerLazySingleton<EventsRepository>(
+    () => EventsRepositoryImpl(
+      remoteDataSource: sl(),
+      localDataSource: sl(),
+    ),
+  );
+  sl.registerLazySingleton(
+    () => GetEventsUseCase(repository: sl()),
+  );
+  sl.registerLazySingleton(
+    () => ToggleEventRegistrationUseCase(repository: sl()),
+  );
+  sl.registerFactory(
+    () => EventsCubit(
+      getEventsUseCase: sl(),
+      toggleEventRegistrationUseCase: sl(),
+    ),
+  );
+
+  //! Feature: Services
+  sl.registerLazySingleton<ServicesRemoteDataSource>(
+    () => ServicesRemoteDataSourceImpl(),
+  );
+  sl.registerLazySingleton<ServicesRepository>(
+    () => ServicesRepositoryImpl(remoteDataSource: sl()),
+  );
+  sl.registerLazySingleton(
+    () => GetServicesUseCase(repository: sl()),
+  );
+  sl.registerFactory(
+    () => ServicesCubit(getServicesUseCase: sl()),
+  );
+
+  //! Feature: Academics
+  sl.registerLazySingleton<AcademicsRemoteDataSource>(
+    () => AcademicsRemoteDataSourceImpl(),
+  );
+  sl.registerLazySingleton<AcademicsRepository>(
+    () => AcademicsRepositoryImpl(remoteDataSource: sl()),
+  );
+  sl.registerLazySingleton(
+    () => GetAcademicsDataUseCase(repository: sl()),
+  );
+  sl.registerFactory(
+    () => AcademicsCubit(getAcademicsDataUseCase: sl()),
   );
 }
 

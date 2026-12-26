@@ -1,11 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:my_campus/core/routes/app_launch_destination.dart';
+import 'package:my_campus/core/constants/storage_keys.dart';
 import 'package:my_campus/features/onboarding/data/datasources/onboarding_local_data_source.dart';
 import 'package:my_campus/features/onboarding/data/models/onboarding_item_model.dart';
 import 'package:my_campus/features/onboarding/data/repositories/onboarding_repository_impl.dart';
 import 'package:my_campus/features/onboarding/domain/usecases/complete_onboarding_usecase.dart';
 import 'package:my_campus/features/onboarding/domain/usecases/get_onboarding_items_usecase.dart';
 import 'package:my_campus/features/onboarding/presentation/cubit/onboarding_cubit.dart';
+import 'package:my_campus/features/splash/data/datasources/splash_local_data_source.dart';
+import 'package:my_campus/features/splash/domain/entities/app_launch_destination.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -96,43 +98,47 @@ void main() {
     });
   });
 
-  group('resolveAppLaunchDestination Lifecycle Logic', () {
+  group('SplashLocalDataSourceImpl Lifecycle Logic', () {
     test('routes to Onboarding when has_completed_onboarding is false or missing', () async {
       SharedPreferences.setMockInitialValues({});
       final prefs = await SharedPreferences.getInstance();
+      final splashDataSource = SplashLocalDataSourceImpl(sharedPreferences: prefs);
 
-      final destination = resolveAppLaunchDestination(prefs);
+      final destination = await splashDataSource.resolveInitialRoute();
       expect(destination, AppLaunchDestination.onboarding);
     });
 
     test('routes to Login when has_completed_onboarding is true but no token is stored', () async {
       SharedPreferences.setMockInitialValues({
-        'has_completed_onboarding': true,
+        StorageKeys.hasCompletedOnboarding: true,
       });
       final prefs = await SharedPreferences.getInstance();
+      final splashDataSource = SplashLocalDataSourceImpl(sharedPreferences: prefs);
 
-      final destination = resolveAppLaunchDestination(prefs);
+      final destination = await splashDataSource.resolveInitialRoute();
       expect(destination, AppLaunchDestination.login);
     });
 
-    test('routes to Dashboard when has_completed_onboarding is true and auth_token is present', () async {
+    test('routes to Dashboard when has_completed_onboarding is true and token is present', () async {
       SharedPreferences.setMockInitialValues({
-        'has_completed_onboarding': true,
-        'auth_token': 'test_mock_jwt_token_2026',
+        StorageKeys.hasCompletedOnboarding: true,
+        StorageKeys.authSessionToken: 'test_mock_jwt_token_2026',
       });
       final prefs = await SharedPreferences.getInstance();
+      final splashDataSource = SplashLocalDataSourceImpl(sharedPreferences: prefs);
 
-      final destination = resolveAppLaunchDestination(prefs);
+      final destination = await splashDataSource.resolveInitialRoute();
       expect(destination, AppLaunchDestination.dashboard);
     });
 
     test('never returns onboarding once has_completed_onboarding is set to true', () async {
       SharedPreferences.setMockInitialValues({
-        'has_completed_onboarding': true,
+        StorageKeys.hasCompletedOnboarding: true,
       });
       final prefs = await SharedPreferences.getInstance();
+      final splashDataSource = SplashLocalDataSourceImpl(sharedPreferences: prefs);
 
-      final destination = resolveAppLaunchDestination(prefs);
+      final destination = await splashDataSource.resolveInitialRoute();
       expect(destination != AppLaunchDestination.onboarding, true);
     });
   });

@@ -28,7 +28,23 @@ class DashboardPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: isDark ? AppColors.backgroundDark : AppColors.backgroundLight,
       body: SafeArea(
-        child: BlocBuilder<DashboardCubit, DashboardState>(
+        child: BlocConsumer<DashboardCubit, DashboardState>(
+          listenWhen: (prev, curr) =>
+              curr is DashboardLoaded && curr.registrationError != null,
+          listener: (context, state) {
+            if (state is DashboardLoaded && state.registrationError != null) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(state.registrationError!),
+                  backgroundColor: AppColors.danger,
+                  behavior: SnackBarBehavior.floating,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+              );
+            }
+          },
           builder: (context, state) {
             if (state is DashboardLoading) {
               return const Center(

@@ -1,0 +1,56 @@
+{
+  "events": [
+    {
+      "id": "evt_001",
+      "title": "Annual AI & Robotics Hackathon 2026",
+      "category": "Tech",
+      "date": "Oct 24, 2026",
+      "time": "09:00 AM - 06:00 PM",
+      "location": "Innovation Center • Hall A",
+      "organizer": "CS & AI Innovation Club",
+      "description": "Build campus automation, computer vision, or embedded robotics prototypes in teams of 2 to 4. Mentorship, meals, and research grants provided.",
+      "spotsLabel": "38 spots left",
+      "isRegistered": true,
+      "ticketCode": "mycampus://event/evt_001/student/CU-2023-8841"
+    },
+    {
+      "id": "evt_002",
+      "title": "Career Fair: Engineering & AI Employers",
+      "category": "Career",
+      "date": "Oct 29, 2026",
+      "time": "10:00 AM - 04:00 PM",
+      "location": "Main Auditorium Atrium",
+      "organizer": "Career Development Office",
+      "description": "Meet 40+ tech companies and research labs hiring software engineers, ML interns, and data analysts. Bring digital copies of your CV.",
+      "spotsLabel": "Open entry",
+      "isRegistered": false,
+      "ticketCode": "mycampus://event/evt_002/student/CU-2023-8841"
+    },
+    {
+      "id": "evt_003",
+      "title": "Flutter Clean Architecture Workshop",
+      "category": "Workshop",
+      "date": "Nov 02, 2026",
+      "time": "02:00 PM - 05:00 PM",
+      "location": "CS Lab B-204",
+      "organizer": "Google Developer Student Club",
+      "description": "Hands-on session covering feature-first Clean Architecture, BLoC/Cubit testing, and offline-first state persistence in Flutter.",
+      "spotsLabel": "14 spots left",
+      "isRegistered": false,
+      "ticketCode": "mycampus://event/evt_003/student/CU-2023-8841"
+    },
+    {
+      "id": "evt_004",
+      "title": "Inter-Faculty Football Championship Opening",
+      "category": "Sports",
+      "date": "Nov 06, 2026",
+      "time": "04:30 PM - 07:00 PM",
+      "location": "Main University Pitch",
+      "organizer": "Athletics Department",
+      "description": "Opening match between Faculty of Computers & AI and Faculty of Engineering. Free seating for all verified student ID holders.",
+      "spotsLabel": "Free seating",
+      "isRegistered": false,
+      "ticketCode": "mycampus://event/evt_004/student/CU-2023-8841"
+    }
+  ]
+}

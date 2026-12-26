@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/usecases/usecase.dart';
+import '../../../auth/domain/usecases/logout_usecase.dart';
 import '../../domain/usecases/get_student_profile_usecase.dart';
 import '../../domain/usecases/toggle_settings_usecases.dart';
 import 'profile_state.dart';
@@ -8,11 +9,13 @@ class ProfileCubit extends Cubit<ProfileState> {
   final GetStudentProfileUseCase getStudentProfileUseCase;
   final ToggleBiometricsUseCase toggleBiometricsUseCase;
   final ToggleNotificationsUseCase toggleNotificationsUseCase;
+  final LogoutUseCase logoutUseCase;
 
   ProfileCubit({
     required this.getStudentProfileUseCase,
     required this.toggleBiometricsUseCase,
     required this.toggleNotificationsUseCase,
+    required this.logoutUseCase,
   }) : super(ProfileInitial());
 
   Future<void> loadProfile() async {
@@ -62,5 +65,10 @@ class ProfileCubit extends Cubit<ProfileState> {
         emit(current.copyWith(data: updatedData));
       },
     );
+  }
+
+  Future<bool> logout() async {
+    final result = await logoutUseCase(const NoParams());
+    return result.isRight();
   }
 }

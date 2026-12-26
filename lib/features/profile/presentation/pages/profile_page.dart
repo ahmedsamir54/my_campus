@@ -38,11 +38,34 @@ class ProfilePage extends StatelessWidget {
             child: const Text('Cancel'),
           ),
           ElevatedButton(
-            onPressed: () {
+            onPressed: () async {
+              final profileCubit = context.read<ProfileCubit>();
+              final messenger = ScaffoldMessenger.of(context);
+              final navigator = Navigator.of(context);
               Navigator.pop(dialogCtx);
-              ScaffoldMessenger.of(context).showSnackBar(
+
+              final success = await profileCubit.logout();
+              if (!success) {
+                messenger.showSnackBar(
+                  SnackBar(
+                    content: const Text(
+                      'Could not clear your session. Please try again.',
+                    ),
+                    backgroundColor: AppColors.danger,
+                    behavior: SnackBarBehavior.floating,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                );
+                return;
+              }
+
+              messenger.showSnackBar(
                 SnackBar(
-                  content: const Text('Logged out of SoftTaqwa University Session'),
+                  content: const Text(
+                    'Logged out of SoftTaqwa University Session',
+                  ),
                   backgroundColor: AppColors.primaryDark,
                   behavior: SnackBarBehavior.floating,
                   shape: RoundedRectangleBorder(
@@ -50,8 +73,7 @@ class ProfilePage extends StatelessWidget {
                   ),
                 ),
               );
-              Navigator.pushNamedAndRemoveUntil(
-                context,
+              navigator.pushNamedAndRemoveUntil(
                 AppRoutes.login,
                 (route) => false,
               );

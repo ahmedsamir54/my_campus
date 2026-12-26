@@ -1,0 +1,97 @@
+{
+  "channels": [
+    {
+      "id": "ch_cs301",
+      "name": "CS301 • Computer Networks",
+      "subtitle": "Dr. Alan Vance • Live Office Hours",
+      "category": "Courses",
+      "isOnline": true,
+      "unreadCount": 2,
+      "lastMessageTime": "10:14 AM",
+      "messages": [
+        {
+          "id": "msg_1",
+          "sender": "Dr. Alan Vance",
+          "text": "Slides for Lecture 7 (TCP Congestion Control) are now uploaded. Focus on AIMD for the midterm.",
+          "timestamp": "10:02 AM",
+          "isMe": false
+        },
+        {
+          "id": "msg_2",
+          "sender": "You",
+          "text": "Thank you Dr. Vance! Will the lab rubric cover Wireshark packet traces?",
+          "timestamp": "10:08 AM",
+          "isMe": true
+        },
+        {
+          "id": "msg_3",
+          "sender": "Dr. Alan Vance",
+          "text": "Yes, please review the three-way handshake trace exercise from last week.",
+          "timestamp": "10:14 AM",
+          "isMe": false
+        }
+      ]
+    },
+    {
+      "id": "ch_advisor",
+      "name": "Dr. Sara Mahmoud",
+      "subtitle": "Academic Advisor • CS & AI",
+      "category": "Faculty",
+      "isOnline": true,
+      "unreadCount": 1,
+      "lastMessageTime": "Yesterday",
+      "messages": [
+        {
+          "id": "msg_4",
+          "sender": "Dr. Sara Mahmoud",
+          "text": "Your Fall 2026 credit registration (18 credits) is approved. Stop by Office B-204 if you want to discuss research electives.",
+          "timestamp": "Yesterday",
+          "isMe": false
+        }
+      ]
+    },
+    {
+      "id": "ch_hackathon",
+      "name": "AI Hackathon Team #4",
+      "subtitle": "4 members • Campus Automation Track",
+      "category": "Groups",
+      "isOnline": false,
+      "unreadCount": 3,
+      "lastMessageTime": "Yesterday",
+      "messages": [
+        {
+          "id": "msg_5",
+          "sender": "Youssef",
+          "text": "I pushed the prototype dataset loader. Can we sync at 6 PM in Central Library Pod 3?",
+          "timestamp": "Yesterday",
+          "isMe": false
+        },
+        {
+          "id": "msg_6",
+          "sender": "Mona",
+          "text": "Works for me! I'll bring the slide deck draft.",
+          "timestamp": "Yesterday",
+          "isMe": false
+        }
+      ]
+    },
+    {
+      "id": "ch_registrar",
+      "name": "Registrar Helpdesk",
+      "subtitle": "Official Student Support",
+      "category": "Faculty",
+      "isOnline": false,
+      "unreadCount": 0,
+      "lastMessageTime": "Oct 09",
+      "messages": [
+        {
+          "id": "msg_7",
+          "sender": "Registrar Helpdesk",
+          "text": "Your enrollment verification letter has been issued and is available at Counter 2.",
+          "timestamp": "Oct 09",
+          "isMe": false
+        }
+      ]
+    }
+  ]
+}

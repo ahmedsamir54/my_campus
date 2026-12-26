@@ -14,11 +14,15 @@ class DashboardLoading extends DashboardState {}
 
 class DashboardLoaded extends DashboardState {
   final DashboardDataEntity data;
+  final String? registrationError;
 
-  const DashboardLoaded({required this.data});
+  const DashboardLoaded({
+    required this.data,
+    this.registrationError,
+  });
 
   @override
-  List<Object?> get props => [data];
+  List<Object?> get props => [data, registrationError];
 }
 
 class DashboardError extends DashboardState {
